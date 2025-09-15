@@ -52,3 +52,11 @@ pnpm i
 pnpm dev  # hot reload with tsx
 pnpm build && node dist/index.js
 ```
+
+## How to publish
+
+```bash
+pnpm publish --access public
+
+
+```
