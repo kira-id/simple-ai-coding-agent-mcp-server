@@ -1,4 +1,4 @@
-# mcp-static-analysis
+# mcp-kira
 
 An MCP (Model Context Protocol) server exposing a single tool `run_static_analysis` that runs:
 
@@ -17,9 +17,9 @@ It is designed to be used with Claude Desktop and runs over **stdio**. All logs 
    ```jsonc
    {
      "mcpServers": {
-       "static-analysis": {
+       "kira-extension": {
          "command": "npx",
-         "args": ["-y", "mcp-static-analysis"],
+         "args": ["-y", "mcp-kira"],
          "env": {
            "PROJECT_ROOT": "/absolute/path/to/your/workspace",
            // Optional: override the command that will be executed
@@ -30,7 +30,7 @@ It is designed to be used with Claude Desktop and runs over **stdio**. All logs 
    }
    ```
 
-   > Tip: If you haven't published to npm yet, you can also point `npx` at a GitHub repo (e.g. `"args": ["-y", "github:YOUR_USER/mcp-static-analysis-server"]`). The `prepare` script will build TypeScript during install.
+   > Tip: If you haven't published to npm yet, you can also point `npx` at a GitHub repo (e.g. `"args": ["-y", "github:YOUR_USER/mcp-kira-server"]`). The `prepare` script will build TypeScript during install.
 
 3. In Claude, restart the app or reload MCP servers. You should see a new tool named **run_static_analysis**.
 

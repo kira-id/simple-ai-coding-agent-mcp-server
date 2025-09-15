@@ -1,13 +1,13 @@
 {
-  "name": "mcp-static-analysis",
+  "name": "mcp-kira",
   "version": "1.0.0",
-  "description": "MCP server that exposes a static analysis tool (lint-staged) for Claude Desktop.",
+  "description": "MCP server that exposes a static analysis tool (lint-staged), etc.",
   "type": "module",
   "bin": {
-    "mcp-static-analysis": "dist/index.js"
+    "mcp-kira": "dist/index.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
     "prepare": "npm run build"
