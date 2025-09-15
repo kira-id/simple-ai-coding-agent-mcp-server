@@ -31,23 +31,37 @@ const log = (level: Level, message: string): void => {
 
 // ---------- Project root resolution ----------
 function resolveProjectRoot(): string {
-  const envRoot =
+  const envRootRaw =
     process.env.PROJECT_ROOT ||
     process.env.CODEX_WORKSPACE ||
     process.env.WORKSPACE_ROOT;
 
   const base = process.cwd();
-  const abs = envRoot
-    ? isAbsolute(envRoot)
-      ? envRoot
-      : resolve(base, envRoot)
-    : base;
+
+  // Determine desired root (absolute). Trim to avoid accidental spaces.
+  let rootPath = base;
+  const envRoot = envRootRaw?.trim();
+  if (envRoot) {
+    rootPath = isAbsolute(envRoot) ? envRoot : resolve(base, envRoot);
+  }
+
+  // Normalize the result (removes '.'/'..' segments, keeps symlinks intact).
+  const abs = resolve(rootPath);
 
   if (!existsSync(abs)) {
     throw new Error(
       `PROJECT_ROOT path does not exist: ${abs}. Set PROJECT_ROOT (or CODEX_WORKSPACE/WORKSPACE_ROOT).`
     );
   }
+
+  // Ensure package.json exists in the resolved project root
+  const pkgPath = join(abs, "package.json");
+  if (!existsSync(pkgPath)) {
+    throw new Error(
+      `PROJECT_ROOT is missing package.json: ${pkgPath}. Ensure you set PROJECT_ROOT to the repository root containing package.json.`
+    );
+  }
+
   return abs;
 }
 
@@ -58,13 +72,9 @@ const PROJECT_ROOT = (() => {
     return p;
   } catch (e: any) {
     log("error", e?.message ?? String(e));
-    // Fall back to current process cwd to keep server alive
-    const fallback = process.cwd();
-    log(
-      "warning",
-      `Falling back to current working directory: ${fallback}`
-    );
-    return fallback;
+    // Do NOT fall back to CWD; exit to avoid unsafe operations
+    process.stderr.write(`[${new Date().toISOString()}] [ERROR] PROJECT_ROOT is not resolvable. Exiting server.\n`);
+    process.exit(1);
   }
 })();
 
