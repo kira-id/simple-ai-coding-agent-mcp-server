@@ -116,7 +116,7 @@ server.registerTool(
   {
     title: "Static Code Analysis",
     description:
-      "Runs 'pnpm exec lint-staged --diff HEAD --no-hide-partially-staged' in PROJECT_ROOT. No parameters.",
+      "Runs 'pnpm lint:changed' in PROJECT_ROOT. No parameters.",
     inputSchema: {},
     // Shown in tool metadata for clients that surface it
     annotations: {
@@ -127,7 +127,7 @@ server.registerTool(
   async () => {
     const cmd =
       process.env.LINT_STAGED_CMD ||
-      "pnpm exec lint-staged --diff HEAD --no-hide-partially-staged";
+      "pnpm lint:changed";
 
     log("info", `Executing command (cwd=${ PROJECT_ROOT }): ${cmd}`);
     const start = Date.now();

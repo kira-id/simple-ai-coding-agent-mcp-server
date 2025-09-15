@@ -3,7 +3,7 @@
 An MCP (Model Context Protocol) server exposing a single tool `run_static_analysis` that runs:
 
 ```bash
-pnpm exec lint-staged --diff HEAD --no-hide-partially-staged
+pnpm lint:changed
 ```
 
 It is designed to be used with Claude Desktop and runs over **stdio**. All logs are sent to **stderr**; the JSON‑RPC stream to Claude is kept on **stdout**.
@@ -23,7 +23,7 @@ It is designed to be used with Claude Desktop and runs over **stdio**. All logs 
          "env": {
            "PROJECT_ROOT": "/absolute/path/to/your/workspace",
            // Optional: override the command that will be executed
-           "LINT_STAGED_CMD": "pnpm exec lint-staged --diff HEAD --no-hide-partially-staged"
+           "LINT_STAGED_CMD": "pnpm lint:changed"
          }
        }
      }
@@ -37,7 +37,7 @@ It is designed to be used with Claude Desktop and runs over **stdio**. All logs 
 ## Environment
 
 - `PROJECT_ROOT` (required): absolute or relative path to your repository root; the command runs **only** inside this directory.
-- `LINT_STAGED_CMD` (optional): full command to run. Defaults to `pnpm exec lint-staged --diff HEAD --no-hide-partially-staged`.
+- `LINT_STAGED_CMD` (optional): full command to run. Defaults to `pnpm lint:changed`.
 
 ## Security notes
 

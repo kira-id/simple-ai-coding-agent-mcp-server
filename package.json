@@ -1,6 +1,6 @@
 {
   "name": "mcp-kira",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server that exposes a static analysis tool (lint-staged), etc.",
   "type": "module",
   "bin": {
