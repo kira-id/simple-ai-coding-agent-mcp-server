@@ -36,6 +36,8 @@ function resolveProjectRoot(): string {
     process.env.CODEX_WORKSPACE ||
     process.env.WORKSPACE_ROOT;
 
+  const isExplicit = !!envRootRaw;
+
   const base = process.cwd();
 
   // Determine desired root (absolute). Trim to avoid accidental spaces.
@@ -57,9 +59,13 @@ function resolveProjectRoot(): string {
   // Ensure package.json exists in the resolved project root
   const pkgPath = join(abs, "package.json");
   if (!existsSync(pkgPath)) {
-    throw new Error(
-      `PROJECT_ROOT is missing package.json: ${pkgPath}. Ensure you set PROJECT_ROOT to the repository root containing package.json.`
-    );
+    if (isExplicit) {
+      throw new Error(
+        `PROJECT_ROOT is missing package.json: ${pkgPath}. Ensure you set PROJECT_ROOT to the repository root containing package.json.`
+      );
+    } else {
+      log("warning", `Default PROJECT_ROOT (${abs}) is missing package.json. Proceeding without validation.`);
+    }
   }
 
   return abs;
