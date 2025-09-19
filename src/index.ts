@@ -29,26 +29,41 @@ const log = (level: Level, message: string): void => {
   );
 };
 
+// ---------- Startup logging ----------
+log("info", "MCP Kira Extension Server starting up...");
+log("debug", `Process arguments: ${JSON.stringify(process.argv)}`);
+log("debug", `Environment variables: PROJECT_ROOT=${process.env.PROJECT_ROOT}, CODEX_WORKSPACE=${process.env.CODEX_WORKSPACE}, WORKSPACE_ROOT=${process.env.WORKSPACE_ROOT}`);
+log("debug", `Current working directory: ${process.cwd()}`);
+
 // ---------- Project root resolution ----------
 function resolveProjectRoot(): string {
+  log("debug", "Starting PROJECT_ROOT resolution...");
+
   const envRootRaw =
     process.env.PROJECT_ROOT ||
     process.env.CODEX_WORKSPACE ||
     process.env.WORKSPACE_ROOT;
 
   const base = process.cwd();
+  log("debug", `Base directory (CWD): ${base}`);
+  log("debug", `Environment variables: PROJECT_ROOT=${process.env.PROJECT_ROOT}, CODEX_WORKSPACE=${process.env.CODEX_WORKSPACE}, WORKSPACE_ROOT=${process.env.WORKSPACE_ROOT}`);
 
   // Determine desired root (absolute). Trim to avoid accidental spaces.
   let rootPath = base;
   const envRoot = envRootRaw?.trim();
   if (envRoot) {
     rootPath = isAbsolute(envRoot) ? envRoot : resolve(base, envRoot);
+    log("debug", `Resolved rootPath from environment: ${rootPath}`);
+  } else {
+    log("warning", "No PROJECT_ROOT environment variable set, using CWD as fallback");
   }
 
   // Normalize the result (removes '.'/'..' segments, keeps symlinks intact).
   const abs = resolve(rootPath);
+  log("debug", `Normalized absolute path: ${abs}`);
 
   if (!existsSync(abs)) {
+    log("error", `PROJECT_ROOT path does not exist: ${abs}`);
     throw new Error(
       `PROJECT_ROOT path does not exist: ${abs}. Set PROJECT_ROOT (or CODEX_WORKSPACE/WORKSPACE_ROOT).`
     );
@@ -56,12 +71,15 @@ function resolveProjectRoot(): string {
 
   // Ensure package.json exists in the resolved project root
   const pkgPath = join(abs, "package.json");
+  log("debug", `Checking for package.json at: ${pkgPath}`);
   if (!existsSync(pkgPath)) {
+    log("error", `PROJECT_ROOT is missing package.json: ${pkgPath}`);
     throw new Error(
       `PROJECT_ROOT is missing package.json: ${pkgPath}. Ensure you set PROJECT_ROOT to the repository root containing package.json.`
     );
   }
 
+  log("info", `PROJECT_ROOT successfully resolved to: ${abs}`);
   return abs;
 }
 
@@ -105,12 +123,15 @@ async function withRepoLock<T>(repoRoot: string, fn: () => Promise<T>): Promise<
 }
 
 // ---------- MCP server setup ----------
+log("info", "Creating MCP server instance...");
 const server = new McpServer({
   name: "kira-extension-server",
   version: "1.0.0",
 });
+log("info", "MCP server instance created successfully");
 
 // Register tool
+log("info", "Registering run_static_analysis tool...");
 server.registerTool(
   "run_static_analysis",
   {
@@ -167,10 +188,16 @@ server.registerTool(
     }
   }
 );
+log("info", "Tool registration completed successfully");
 
 // ---------- Transport (stdio) ----------
+log("info", "Initializing StdioServerTransport...");
 const transport = new StdioServerTransport();
-server.connect(transport).catch((err) => {
+
+log("info", "Attempting to connect MCP server to transport...");
+server.connect(transport).then(() => {
+  log("info", "MCP server successfully connected to transport");
+}).catch((err) => {
   log("error", `Server connection error: ${err?.message ?? String(err)}`);
   process.exit(1);
 });
