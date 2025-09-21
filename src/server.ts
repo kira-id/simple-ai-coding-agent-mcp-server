@@ -5,6 +5,10 @@ import { listCategories, categories as CATALOG } from "./data/index.js";
 import { mergeFromCategories } from "./tools/merge.js";
 import { buildCategorySelectionPrompt } from "./tools/prompt.js";
 import { applyPlanToPackageJson, readCurrentDependencies } from "./tools/packageJson.js";
+// Parse command line arguments
+const args = process.argv.slice(2);
+const disableReadDeps = args.includes('--disable-read-deps');
+const disableApplyDeps = args.includes('--disable-apply-deps');
 
 const server = new McpServer({
   name: "kira4i-mcp-nextjs",
@@ -81,48 +85,52 @@ server.registerTool(
 );
 
 // 4) read_current_dependencies
-server.registerTool(
-  "read_current_dependencies",
-  {
-    description: "Read dependencies/devDependencies from package.json if present.",
-    inputSchema: {
-      projectPath: z.string().default(".")
+if (!disableReadDeps) {
+  server.registerTool(
+    "read_current_dependencies",
+    {
+      description: "Read dependencies/devDependencies from package.json if present.",
+      inputSchema: {
+        projectPath: z.string().default(".")
+      }
+    },
+    async ({ projectPath }: { projectPath: string }) => {
+      const result = await readCurrentDependencies(projectPath);
+      return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
     }
-  },
-  async ({ projectPath }: { projectPath: string }) => {
-    const result = await readCurrentDependencies(projectPath);
-    return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
-  }
-);
+  );
+}
 
 // 5) apply_dependencies_to_package_json
-server.registerTool(
-  "apply_dependencies_to_package_json",
-  {
-    description: "Create or update package.json to include dependencies/devDependencies. Pass either categories or an explicit plan.",
-    inputSchema: {
-      projectPath: z.string().default("."),
-      createIfMissing: z.boolean().default(true),
-      categories: z.array(z.string()).optional(),
-      plan: z.object({
-        dependencies: z.record(z.object({ version: z.string(), mainUse: z.string(), docs: z.string() })),
-        devDependencies: z.record(z.object({ version: z.string(), mainUse: z.string(), docs: z.string() }))
-      }).optional()
+if (!disableApplyDeps) {
+  server.registerTool(
+    "apply_dependencies_to_package_json",
+    {
+      description: "Create or update package.json to include dependencies/devDependencies. Pass either categories or an explicit plan.",
+      inputSchema: {
+        projectPath: z.string().default("."),
+        createIfMissing: z.boolean().default(true),
+        categories: z.array(z.string()).optional(),
+        plan: z.object({
+          dependencies: z.record(z.object({ version: z.string(), mainUse: z.string(), docs: z.string() })),
+          devDependencies: z.record(z.object({ version: z.string(), mainUse: z.string(), docs: z.string() }))
+        }).optional()
+      }
+    },
+    async ({ projectPath, createIfMissing, categories, plan }: { projectPath: string, createIfMissing: boolean, categories?: string[], plan?: any }) => {
+      let currentPlan = plan;
+      if (!currentPlan && categories && categories.length) {
+        const chosen = categories.map((k: string) => CATALOG[k]).filter(Boolean);
+        currentPlan = mergeFromCategories(chosen as any);
+      }
+      if (!currentPlan) {
+        return { content: [{ type: "text", text: "Provide either categories or plan." }] };
+      }
+      const outcome = await applyPlanToPackageJson(currentPlan as any, projectPath, createIfMissing);
+      return { content: [{ type: "text", text: JSON.stringify(outcome, null, 2) }] };
     }
-  },
-  async ({ projectPath, createIfMissing, categories, plan }: { projectPath: string, createIfMissing: boolean, categories?: string[], plan?: any }) => {
-    let currentPlan = plan;
-    if (!currentPlan && categories && categories.length) {
-      const chosen = categories.map((k: string) => CATALOG[k]).filter(Boolean);
-      currentPlan = mergeFromCategories(chosen as any);
-    }
-    if (!currentPlan) {
-      return { content: [{ type: "text", text: "Provide either categories or plan." }] };
-    }
-    const outcome = await applyPlanToPackageJson(currentPlan as any, projectPath, createIfMissing);
-    return { content: [{ type: "text", text: JSON.stringify(outcome, null, 2) }] };
-  }
-);
+  );
+}
 
 async function main() {
   const transport = new StdioServerTransport();

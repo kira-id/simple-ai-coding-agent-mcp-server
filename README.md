@@ -30,6 +30,31 @@ pnpm dev
 
 If you are wiring this MCP server into a client, point it to `node ./dist/server.js`
 (or `tsx src/server.ts` during development).
+## Command Line Options
+
+You can control which tools are available by passing command line arguments when starting the server:
+
+- `--disable-read-deps` — Disables the `read_current_dependencies` tool
+- `--disable-apply-deps` — Disables the `apply_dependencies_to_package_json` tool
+
+### Examples
+
+```bash
+# Disable only the read dependencies tool
+node ./dist/server.js --disable-read-deps
+
+# Disable only the apply dependencies tool
+node ./dist/server.js --disable-apply-deps
+
+# Disable both tools
+node ./dist/server.js --disable-read-deps --disable-apply-deps
+
+# Default behavior (both tools enabled)
+node ./dist/server.js
+```
+
+> **Note:** By default, both tools are enabled. These flags allow you to selectively disable tools based on your security requirements or operational needs.
+
 
 ## Tooling Contracts
 
