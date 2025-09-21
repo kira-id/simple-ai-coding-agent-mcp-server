@@ -1,0 +1,11 @@
+key: "procedural-generation"
+description: "Utilities for generating deterministic random content, noise patterns, and procedural elements."
+dependencies:
+  seedrandom:
+    version: "^3.0.5"
+    mainUse: "Generating deterministic random numbers for consistent procedural content"
+    docs: "https://github.com/davidbau/seedrandom"
+  simplex-noise:
+    version: "^4.0.3"
+    mainUse: "Creating procedural textures, terrain, and natural-looking patterns"
+    docs: "https://github.com/jwagner/simplex-noise.js"

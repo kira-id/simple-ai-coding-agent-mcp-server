@@ -1,0 +1,7 @@
+key: "game-physics-3d"
+description: "High-performance physics engines for 3D games integrated with React-Three-Fiber."
+dependencies:
+  "@react-three/rapier":
+    version: "^2.1.0"
+    mainUse: "High-performance physics for react-three-fiber using Rapier"
+    docs: "https://docs.pmnd.rs/rapier/introduction"

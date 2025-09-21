@@ -1,0 +1,7 @@
+key: "charting-visualization"
+description: "Libraries for creating composable charts and data visualizations."
+dependencies:
+  recharts:
+    version: "^3.2.1"
+    mainUse: "Composable charting library built on React components"
+    docs: "https://recharts.org/en-US/"

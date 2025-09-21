@@ -1,0 +1,19 @@
+key: "pathfinding-ai"
+description: "Tools for pathfinding, AI behaviors, and navigation in games."
+dependencies:
+  astar-typescript:
+    version: "^1.2.7"
+    mainUse: "Implementing A* pathfinding for character movement"
+    docs: "https://github.com/donDonald/astar-typescript"
+  three-pathfinding:
+    version: "^1.3.0"
+    mainUse: "Enabling navigation mesh pathfinding for 3D game characters"
+    docs: "https://github.com/donmccurdy/three-pathfinding"
+  yuka:
+    version: "^0.7.8"
+    mainUse: "Adding AI behaviors like steering and finite state machines to games"
+    docs: "https://github.com/Mugen87/yuka"
+  rot-js:
+    version: "^2.2.1"
+    mainUse: "Building roguelike games with procedural generation and FOV"
+    docs: "https://ondras.github.io/rot.js/manual/"

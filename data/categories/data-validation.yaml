@@ -1,0 +1,7 @@
+key: "data-validation"
+description: "Schema validation and type inference for TypeScript-first development."
+dependencies:
+  zod:
+    version: "^4.1.8"
+    mainUse: "TypeScript-first schema validation with static type inference"
+    docs: "https://zod.dev/"

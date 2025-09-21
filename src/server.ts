@@ -1,0 +1,135 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+import { listCategories, categories as CATALOG } from "./data/index.js";
+import { mergeFromCategories } from "./tools/merge.js";
+import { buildCategorySelectionPrompt } from "./tools/prompt.js";
+import { applyPlanToPackageJson, readCurrentDependencies } from "./tools/packageJson.js";
+
+const server = new McpServer({
+  name: "mcp-kira",
+  version: "0.1.0"
+});
+
+// 1) list_categories
+server.registerTool(
+  "list_categories",
+  {
+    description: "List all dependency categories with descriptions and items.",
+    inputSchema: {}
+  },
+  async () => {
+    const payload = { categories: listCategories() };
+    return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] };
+  }
+);
+
+// 2) selection_prompt
+server.registerTool(
+  "selection_prompt",
+  {
+    description: "Get a ready-to-use prompt for an LLM to choose categories from the catalog.",
+    inputSchema: {
+      workflowGuidance: z.string().optional()
+    }
+  },
+  async ({ workflowGuidance }: { workflowGuidance?: string }) => {
+    const text = buildCategorySelectionPrompt(workflowGuidance);
+    return { content: [{ type: "text", text }] };
+  }
+);
+
+// 3) resolve_dependencies
+server.registerTool(
+  "resolve_dependencies",
+  {
+    description: "Given category keys, merge and return a dependency plan. Optionally apply directly to package.json.",
+    inputSchema: {
+      categories: z.array(z.string()).min(1, "Provide at least one category key."),
+      apply: z.boolean().default(false),
+      projectPath: z.string().default("."),
+      createIfMissing: z.boolean().default(true)
+    }
+  },
+  async ({ categories, apply, projectPath, createIfMissing }: { categories: string[], apply: boolean, projectPath: string, createIfMissing: boolean }) => {
+    const missing: string[] = [];
+    const chosen = categories.map((k: string) => {
+      const c = CATALOG[k];
+      if (!c) missing.push(k);
+      return c;
+    }).filter(Boolean);
+    if (missing.length) {
+      return {
+        content: [{
+          type: "text",
+          text: `Unknown categories: ${missing.join(", ")}`
+        }]
+      };
+    }
+    const plan = mergeFromCategories(chosen as any);
+    const notes = {
+      selected: categories,
+      totalDependencies: Object.keys(plan.dependencies).length,
+      totalDevDependencies: Object.keys(plan.devDependencies).length
+    };
+    if (apply) {
+      const outcome = await applyPlanToPackageJson(plan as any, projectPath, createIfMissing);
+      return { content: [{ type: "text", text: JSON.stringify({ plan, applied: true, outcome }, null, 2) }] };
+    }
+    return { content: [{ type: "text", text: JSON.stringify({ plan, notes, applied: false }, null, 2) }] };
+  }
+);
+
+// 4) read_current_dependencies
+server.registerTool(
+  "read_current_dependencies",
+  {
+    description: "Read dependencies/devDependencies from package.json if present.",
+    inputSchema: {
+      projectPath: z.string().default(".")
+    }
+  },
+  async ({ projectPath }: { projectPath: string }) => {
+    const result = await readCurrentDependencies(projectPath);
+    return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
+  }
+);
+
+// 5) apply_dependencies_to_package_json
+server.registerTool(
+  "apply_dependencies_to_package_json",
+  {
+    description: "Create or update package.json to include dependencies/devDependencies. Pass either categories or an explicit plan.",
+    inputSchema: {
+      projectPath: z.string().default("."),
+      createIfMissing: z.boolean().default(true),
+      categories: z.array(z.string()).optional(),
+      plan: z.object({
+        dependencies: z.record(z.object({ version: z.string(), mainUse: z.string(), docs: z.string() })),
+        devDependencies: z.record(z.object({ version: z.string(), mainUse: z.string(), docs: z.string() }))
+      }).optional()
+    }
+  },
+  async ({ projectPath, createIfMissing, categories, plan }: { projectPath: string, createIfMissing: boolean, categories?: string[], plan?: any }) => {
+    let currentPlan = plan;
+    if (!currentPlan && categories && categories.length) {
+      const chosen = categories.map((k: string) => CATALOG[k]).filter(Boolean);
+      currentPlan = mergeFromCategories(chosen as any);
+    }
+    if (!currentPlan) {
+      return { content: [{ type: "text", text: "Provide either categories or plan." }] };
+    }
+    const outcome = await applyPlanToPackageJson(currentPlan as any, projectPath, createIfMissing);
+    return { content: [{ type: "text", text: JSON.stringify(outcome, null, 2) }] };
+  }
+);
+
+async function main() {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+}
+
+main().catch(err => {
+  console.error(err);
+  process.exit(1);
+});

@@ -1,0 +1,11 @@
+key: "two-d-graphics"
+description: "Libraries for rendering high-performance 2D graphics, animations, and React integrations."
+dependencies:
+  pixi.js:
+    version: "^8.12.0"
+    mainUse: "Rendering high-performance 2D graphics and animations"
+    docs: "https://pixijs.io/guides/"
+  "@pixi/react":
+    version: "^8.0.3"
+    mainUse: "React components for PixiJS to build 2D games and graphics"
+    docs: "https://github.com/pixijs/pixi-react"

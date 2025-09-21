@@ -1,62 +1,158 @@
 # mcp-kira
 
-An MCP (Model Context Protocol) server exposing a single tool `run_static_analysis` that runs:
+An **MCP (Model Context Protocol)** server that exposes a curated dependency catalog organized by categories,
+a category-selection prompt for LLMs, and tools to **read the current project's dependencies** and
+**apply/merge recommended dependencies into `package.json`** (creating it if missing).
+
+> Built with TypeScript and [`@modelcontextprotocol/sdk`](https://www.npmjs.com/package/@modelcontextprotocol/sdk).
+
+## Features
+
+- `list_categories` — returns the full catalog with per-category descriptions.
+- `selection_prompt` — returns a ready-to-use prompt to let the LLM pick categories from the catalog based on a task.
+- `resolve_dependencies` — merges dependencies/devDependencies for selected categories and returns a single plan.
+- `read_current_dependencies` — reads dependencies/devDependencies from `package.json` (if present).
+- `apply_dependencies_to_package_json` — creates/updates `package.json` by merging the resolved plan.
+
+Categories are split into individual YAML files under `data/categories/*` for readability and maintainability.
+
+## Install & Run
 
 ```bash
-pnpm lint:changed
+pnpm i   # or npm i / yarn
+pnpm build
+pnpm start   # runs the built server over stdio
+# OR run in dev (TypeScript via tsx)
+pnpm dev
 ```
 
-It is designed to be used with Claude Desktop and runs over **stdio**. All logs are sent to **stderr**; the JSON‑RPC stream to Claude is kept on **stdout**.
+If you are wiring this MCP server into a client, point it to `node ./dist/server.js`
+(or `tsx src/server.ts` during development).
 
-## Quick start (Claude Desktop)
+## Tooling Contracts
 
-1. Put this repo somewhere accessible (or publish it to npm/GitHub).
+This server exposes the following MCP tools:
 
-2. Add a server entry in your `claude_desktop_config.json`:
+- **list_categories** → `{ categories: Array<{ key, description, dependencies, devDependencies }> }`  
+- **selection_prompt** → `{ text: string }` (also returned as a `text` content item)  
+- **resolve_dependencies** (input: `{ categories: string[] }`) → `{ dependencies, devDependencies, notes }`  
+- **read_current_dependencies** (input: `{ projectPath?: string }`) → `{ dependencies, devDependencies }`  
+- **apply_dependencies_to_package_json** (input: `{ categories?: string[], plan?: {dependencies,devDependencies}, projectPath?: string, createIfMissing?: boolean }`)  
+  → `{ created, updated, before, after, added, changed }`
 
-   ```jsonc
-   {
-     "mcpServers": {
-       "kira-extension": {
-         "command": "npx",
-         "args": ["-y", "mcp-kira"],
-         "env": {
-           "PROJECT_ROOT": "/absolute/path/to/your/workspace",
-           // Optional: override the command that will be executed
-           "LINT_STAGED_CMD": "pnpm lint:changed"
-         }
-       }
-     }
-   }
-   ```
+> Either pass `categories` to compute a plan server-side, or pass a `plan` you computed with `resolve_dependencies`.
+> If `package.json` is missing and `createIfMissing` is `true` (default), a minimal one is created.
 
-   > Tip: If you haven't published to npm yet, you can also point `npx` at a GitHub repo (e.g. `"args": ["-y", "github:YOUR_USER/mcp-kira-server"]`). The `prepare` script will build TypeScript during install.
+## LLM Flow (suggested)
 
-3. In Claude, restart the app or reload MCP servers. You should see a new tool named **run_static_analysis**.
+1. Call `list_categories` to retrieve the catalog.
+2. Use the text from `selection_prompt` to decide which categories fit the user's task.
+3. Call `resolve_dependencies` with the selected category keys to get a merged dependency plan.
+4. (Optional) Call `read_current_dependencies` to see what is already present in the repository.
+5. Call `apply_dependencies_to_package_json` with either `categories` or the `plan` from step 3.
 
-## Environment
+## Notes
 
-- `PROJECT_ROOT` (required): absolute or relative path to your repository root; the command runs **only** inside this directory.
-- `LINT_STAGED_CMD` (optional): full command to run. Defaults to `pnpm lint:changed`.
+- This server **does not install packages**; it only maintains `package.json`. After applying, run your package manager.
+- Version conflicts are resolved by taking the **highest semver** where possible.
+- The catalog content in `data/categories/*` is derived from your provided specification.
 
-## Security notes
 
-- The server `chdir`s into `PROJECT_ROOT` at startup and executes the command there.
-- It never writes to **stdout** except MCP protocol messages; logs go to **stderr**.
-- Output is returned as a JSON string with `{ stdout, stderr, exit_code }`.
+---
 
-## Local development
+## One-call apply via MCP
 
-```bash
-pnpm i
-pnpm dev  # hot reload with tsx
-pnpm build && node dist/index.js
+You can skip a second call by setting `apply: true` on `resolve_dependencies`:
+
+```jsonc
+{
+  "name": "resolve_dependencies",
+  "arguments": {
+    "categories": ["core-web-framework", "ui-styling-components"],
+    "apply": true,
+    "projectPath": ".",
+    "createIfMissing": true
+  }
+}
+```
+Response contains `{ plan, applied: true, outcome }`.
+
+## Programmatic (package) usage
+
+```ts
+import {
+  listCategories,
+  resolveDependenciesForCategoryKeys,
+  resolveAndApply,
+  buildCategorySelectionPrompt
+} from "@kira4i/mcp-kira";
+
+// 1) let your agent decide categories using the prompt text
+const prompt = buildCategorySelectionPrompt("Use default conventions; add gamedev if building a game");
+
+// 2) resolve only
+const plan = resolveDependenciesForCategoryKeys(["core-web-framework", "ui-styling-components"]);
+
+// 3) resolve and apply in one go
+const { plan: finalPlan, outcome } = await resolveAndApply({
+  categories: ["core-web-framework", "ui-styling-components"],
+  projectPath: ".",
+  createIfMissing: true
+});
+
+console.log(outcome.added, outcome.changed);
 ```
 
-## How to publish
+## Publishing
+
+This package is published to npm as `@kira4i/mcp-kira`.
+
+### Versioning
+
+This project uses automatic versioning based on conventional commit messages:
+
+- `feat:` - Minor version bump
+- `fix:` - Patch version bump
+- `BREAKING CHANGE:` - Major version bump
+
+**Note:** A git post-commit hook automatically runs versioning after each commit, so you don't need to manually run `npm run version`.
+
+### Release Process
 
 ```bash
-pnpm publish --access public
+# Make sure you're on the main branch and all changes are committed
+git checkout main
+git pull origin main
 
+# Run the automated versioning and changelog generation
+npm run version
 
+# Push the changes and tags
+npm run release
+```
+
+### Publishing to npm
+
+```bash
+# Build the package
+npm run build
+
+# Publish to npm (requires npm login)
+npm run publish
+```
+
+### Local Development
+
+```bash
+# Install dependencies
+pnpm install
+
+# Build for development
+pnpm build
+
+# Run the server in development mode
+pnpm dev
+
+# Validate data files
+pnpm validate-data
 ```

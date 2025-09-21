@@ -1,0 +1,28 @@
+key: "core-web-framework"
+description: "Fundamental libraries for building React-based web applications with Next.js, including rendering and server-side capabilities."
+dependencies:
+  next:
+    version: "15.5.2"
+    mainUse: "Building the main web application with server-side rendering and API routes"
+    docs: "https://nextjs.org/docs"
+  react:
+    version: "19.1.0"
+    mainUse: "Creating interactive UI components for the web application"
+    docs: "https://react.dev/reference/react"
+  react-dom:
+    version: "19.1.0"
+    mainUse: "Rendering React components in the browser DOM"
+    docs: "https://react.dev/reference/react-dom"
+devDependencies:
+  eslint-config-next:
+    version: "15.5.2"
+    mainUse: "ESLint configuration for Next.js"
+    docs: "https://nextjs.org/docs/basic-features/eslint"
+  "@types/react":
+    version: "^19"
+    mainUse: "TypeScript definitions for React"
+    docs: "https://www.npmjs.com/package/@types/react"
+  "@types/react-dom":
+    version: "^19"
+    mainUse: "TypeScript definitions for React DOM"
+    docs: "https://www.npmjs.com/package/@types/react-dom"

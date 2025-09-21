@@ -1,0 +1,63 @@
+key: "development-tools"
+description: "General tools for linting, formatting, typing, testing, and Git workflow automation."
+devDependencies:
+  "@eslint/eslintrc":
+    version: "^3"
+    mainUse: "ESLint configuration utilities"
+    docs: "https://eslint.org/docs/latest/use/configure/"
+  "@typescript-eslint/eslint-plugin":
+    version: "^8.22.0"
+    mainUse: "TypeScript plugin for ESLint"
+    docs: "https://typescript-eslint.io/"
+  "@typescript-eslint/parser":
+    version: "^8.22.0"
+    mainUse: "TypeScript parser for ESLint"
+    docs: "https://typescript-eslint.io/"
+  "@types/node":
+    version: "^20"
+    mainUse: "TypeScript definitions for Node.js"
+    docs: "https://www.npmjs.com/package/@types/node"
+  eslint:
+    version: "^9"
+    mainUse: "JavaScript/TypeScript linter"
+    docs: "https://eslint.org/"
+  jsdom:
+    version: "^26.0.0"
+    mainUse: "DOM implementation for testing"
+    docs: "https://github.com/jsdom/jsdom"
+  tsx:
+    version: "^4.19.2"
+    mainUse: "TypeScript execution environment"
+    docs: "https://www.npmjs.com/package/tsx"
+  typescript:
+    version: "^5"
+    mainUse: "Typed superset of JavaScript"
+    docs: "https://www.typescriptlang.org/"
+  husky:
+    version: "^9.1.7"
+    mainUse: "Git hooks"
+    docs: "https://typicode.github.io/husky/"
+  lint-staged:
+    version: "^16.1.6"
+    mainUse: "Run linters on staged files"
+    docs: "https://github.com/okonet/lint-staged"
+  prettier:
+    version: "^3.6.2"
+    mainUse: "Code formatter"
+    docs: "https://prettier.io/"
+  stylelint:
+    version: "^16.24.0"
+    mainUse: "CSS linter"
+    docs: "https://stylelint.io/"
+  stylelint-config-standard:
+    version: "^39.0.0"
+    mainUse: "Standard shareable config for Stylelint"
+    docs: "https://github.com/stylelint/stylelint-config-standard"
+  stylelint-config-tailwindcss:
+    version: "^1.0.0"
+    mainUse: "Tailwind CSS config for Stylelint"
+    docs: "https://github.com/tailwindlabs/stylelint-config-tailwindcss"
+  gitleaks-secret-scanner:
+    version: "^1.2.2"
+    mainUse: "Wrapper that downloads Gitleaks and runs scans (staged, all files, or history)."
+    docs: "https://www.npmjs.com/package/gitleaks-secret-scanner"

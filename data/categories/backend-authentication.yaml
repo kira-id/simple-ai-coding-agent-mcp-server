@@ -1,0 +1,11 @@
+key: "backend-authentication"
+description: "Libraries for integrating backend services, database, authentication, and storage using Supabase."
+dependencies:
+  "@supabase/ssr":
+    version: "^0.7.0"
+    mainUse: "Handling server-side rendering with Supabase authentication"
+    docs: "https://supabase.com/docs/guides/auth/server-side"
+  "@supabase/supabase-js":
+    version: "^2.57.4"
+    mainUse: "Handling backend services including database, authentication, and storage"
+    docs: "https://supabase.com/docs/reference/javascript/start"

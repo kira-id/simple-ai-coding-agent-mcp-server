@@ -1,0 +1,15 @@
+key: "game-animation-sound"
+description: "Libraries for animating game elements, playing sounds, and performance monitoring."
+dependencies:
+  gsap:
+    version: "^3.13.0"
+    mainUse: "Animating UI elements and game objects with high performance"
+    docs: "https://greensock.com/docs/"
+  use-sound:
+    version: "^5.0.0"
+    mainUse: "Playing sound effects and music in games"
+    docs: "https://github.com/joshwcomeau/use-sound"
+  stats.js:
+    version: "^0.17.0"
+    mainUse: "Monitoring performance metrics like framerate during development"
+    docs: "https://github.com/mrdoob/stats.js/"

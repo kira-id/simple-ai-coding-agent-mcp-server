@@ -1,28 +1,49 @@
 {
-  "name": "mcp-kira",
-  "version": "1.0.4",
-  "description": "MCP server that exposes a static analysis tool (lint-staged), etc.",
+  "name": "@kira4i/mcp-kira",
+  "version": "0.1.0",
   "type": "module",
+  "description": "An MCP server that exposes a dependency catalog organized by categories, plus tools to read/modify package.json.",
+  "author": "Kira4I <founder@kira4i.com>",
+  "license": "Proprietary to Kira4I Artificial Intelligence",
   "bin": {
-    "mcp-kira": "dist/index.js"
+    "mcp-kira": "dist/server.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
-    "dev": "tsx watch src/index.ts",
-    "start": "node dist/index.js",
-    "prepare": "npm run build"
+    "dev": "tsx src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc -p .",
+    "typecheck": "tsc --noEmit",
+    "validate-data": "tsx -e \"import('./src/data/validator.ts').then(m => console.log(JSON.stringify(m.getValidationSummary(), null, 2)))\"",
+    "install-deps": "npm install",
+    "fix-repo": "npm run install-deps && npm run validate-data",
+    "prepare": "husky",
+    "version": "standard-version && node scripts/sync-version.js",
+    "version:patch": "npm version patch && node scripts/sync-version.js",
+    "version:minor": "npm version minor && node scripts/sync-version.js",
+    "version:major": "npm version major && node scripts/sync-version.js",
+    "release": "npm run version && git push --follow-tags origin main",
+    "publish": "npm publish"
   },
-  "engines": {
-    "node": ">=18"
-  },
-  "author": "",
-  "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.3.0",
+    "@modelcontextprotocol/sdk": "^1.2.0",
+    "js-yaml": "^4.1.0",
+    "semver": "^7.6.3",
+    "strip-json-comments": "^5.0.1",
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "tsx": "^4.16.2",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.17.0",
+    "@types/semver": "^7.5.8",
+    "auto-changelog": "^2.5.0",
+    "husky": "^9.1.7",
+    "standard-version": "^9.5.0",
+    "tsx": "^4.19.2",
     "typescript": "^5.6.3"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
   }
 }

@@ -1,0 +1,20 @@
+key: "three-d-graphics"
+description: "Core tools for building 3D scenes, experiences, and integrations with React."
+dependencies:
+  three:
+    version: "^0.180.0"
+    mainUse: "Building 3D experiences and visualizations in the browser"
+    docs: "https://threejs.org/docs/"
+  "@react-three/fiber":
+    version: "^9.3.0"
+    mainUse: "Building 3D scenes with React components using Three.js"
+    docs: "https://docs.pmnd.rs/react-three-fiber/introduction"
+  "@react-three/drei":
+    version: "^10.7.5"
+    mainUse: "Building 3D scenes with React components using Three.js"
+    docs: "https://docs.pmnd.rs/drei/introduction"
+devDependencies:
+  "@types/three":
+    version: "^0.180.0"
+    mainUse: "TypeScript definitions for Three.js"
+    docs: "https://www.npmjs.com/package/@types/three"

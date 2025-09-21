@@ -1,0 +1,15 @@
+key: "state-management"
+description: "Tools for managing global state, server data fetching, caching, and immutable updates."
+dependencies:
+  "@tanstack/react-query":
+    version: "^5.87.1"
+    mainUse: "Managing server state and data fetching with caching"
+    docs: "https://tanstack.com/query/latest/docs/framework/react/overview"
+  immer:
+    version: "^10.1.3"
+    mainUse: "Simplifying immutable state updates in complex reducers"
+    docs: "https://immerjs.github.io/immer/"
+  zustand:
+    version: "^5.0.8"
+    mainUse: "Managing global application state"
+    docs: "https://docs.pmnd.rs/zustand/getting-started/introduction"

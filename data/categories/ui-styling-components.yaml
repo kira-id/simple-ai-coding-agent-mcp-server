@@ -1,0 +1,44 @@
+key: "ui-styling-components"
+description: "Utilities for styling, class management, icons, animations, and reusable UI components."
+dependencies:
+  class-variance-authority:
+    version: "^0.7.0"
+    mainUse: "Creating reusable component variants with consistent styling"
+    docs: "https://cva.style/docs"
+  clsx:
+    version: "^2.1.1"
+    mainUse: "Conditionally combining CSS class names"
+    docs: "https://github.com/lukeed/clsx#readme"
+  framer-motion:
+    version: "^12.23.12"
+    mainUse: "Creating complex UI animations and transitions"
+    docs: "https://www.framer.com/docs/"
+  lucide-react:
+    version: "^0.474.0"
+    mainUse: "Providing SVG icons for UI components"
+    docs: "https://lucide.dev/guide/packages/lucide-react"
+  tailwind-merge:
+    version: "^2.6.0"
+    mainUse: "Resolving conflicts in Tailwind CSS class names"
+    docs: "https://github.com/dcastil/tailwind-merge#readme"
+devDependencies:
+  autoprefixer:
+    version: "^10"
+    mainUse: "Adds vendor prefixes to CSS using Browserslist"
+    docs: "https://github.com/postcss/autoprefixer"
+  postcss:
+    version: "^8"
+    mainUse: "CSS transformer and plugin runner"
+    docs: "https://postcss.org/"
+  tailwindcss:
+    version: "^4"
+    mainUse: "Utility-first CSS framework"
+    docs: "https://tailwindcss.com/docs/installation"
+  "@tailwindcss/postcss":
+    version: "^4"
+    mainUse: "PostCSS plugin for Tailwind CSS"
+    docs: "https://tailwindcss.com/docs/installation/using-postcss"
+  tailwindcss-animate:
+    version: "^1.0.7"
+    mainUse: "Adding animation utilities to Tailwind CSS"
+    docs: "https://github.com/jamiebuilds/tailwindcss-animate#readme"

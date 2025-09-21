@@ -1,0 +1,61 @@
+extends: default
+
+rules:
+  # Allow longer lines for URLs and descriptions
+  line-length:
+    max: 120
+    level: warning
+
+  # Allow truthy values in various formats
+  truthy:
+    allowed-values: ['true', 'false', 'yes', 'no']
+    check-keys: false
+
+  # Allow empty values in mappings
+  empty-values:
+    forbid-in-block-mappings: false
+    forbid-in-flow-mappings: false
+
+  # Comments formatting
+  comments-indentation: disable
+  comments:
+    require-starting-space: false
+    ignore-shebangs: true
+
+  # Document structure
+  document-start:
+    present: false
+
+  # Key ordering - allow flexible ordering
+  key-ordering: disable
+
+  # Indentation
+  indentation:
+    spaces: 2
+    indent-sequences: true
+    check-multi-line-strings: false
+
+  # Quotes
+  quotes:
+    quote-type: double
+    required: only-when-needed
+
+  # Allow trailing spaces in empty lines
+  empty-lines:
+    max-start: 0
+    max-end: 0
+    max: 2
+
+  # Allow duplicate keys (for complex YAML structures)
+  key-duplicates: disable
+
+  # Newlines
+  new-lines:
+    type: unix
+
+  # Allow various bracket styles
+  brackets:
+    min-spaces-inside: 0
+    max-spaces-inside: 1
+    min-spaces-inside-empty: 0
+    max-spaces-inside-empty: 0
