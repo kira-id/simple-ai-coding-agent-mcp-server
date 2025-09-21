@@ -1,6 +1,6 @@
-# mcp-kira
+# Kira4i MCP Server for Next.js
 
-An **MCP (Model Context Protocol)** server that exposes a curated dependency catalog organized by categories,
+An **MCP (Model Context Protocol)** server specifically designed for **Next.js projects**, exposing a curated dependency catalog organized by categories,
 a category-selection prompt for LLMs, and tools to **read the current project's dependencies** and
 **apply/merge recommended dependencies into `package.json`** (creating it if missing).
 
@@ -15,6 +15,8 @@ a category-selection prompt for LLMs, and tools to **read the current project's 
 - `apply_dependencies_to_package_json` — creates/updates `package.json` by merging the resolved plan.
 
 Categories are split into individual YAML files under `data/categories/*` for readability and maintainability.
+
+> **Note:** All dependency categories are specifically curated for Next.js projects, providing essential and supplementary libraries to enhance Next.js applications with features like UI styling, state management, authentication, data validation, and specialized capabilities such as game development or data visualization.
 
 ## Install & Run
 

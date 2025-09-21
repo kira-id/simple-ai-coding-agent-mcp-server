@@ -7,7 +7,7 @@ import { buildCategorySelectionPrompt } from "./tools/prompt.js";
 import { applyPlanToPackageJson, readCurrentDependencies } from "./tools/packageJson.js";
 
 const server = new McpServer({
-  name: "mcp-kira",
+  name: "kira4i-mcp-nextjs",
   version: "0.1.0"
 });
 
@@ -15,7 +15,7 @@ const server = new McpServer({
 server.registerTool(
   "list_categories",
   {
-    description: "List all dependency categories with descriptions and items.",
+    description: "List all dependency categories for Next.js projects with descriptions and items.",
     inputSchema: {}
   },
   async () => {
