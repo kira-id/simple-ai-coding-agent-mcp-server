@@ -6,6 +6,12 @@ if [ -n "$VERSIONING_IN_PROGRESS" ]; then
     exit 0
 fi
 
+# Check if there are already staged changes - if so, skip versioning to avoid conflicts
+if ! git diff --cached --quiet; then
+    echo "📝 Staged changes detected, skipping automatic versioning to prevent ref locks"
+    exit 0
+fi
+
 echo "📝 Running automatic versioning before commit"
 export VERSIONING_IN_PROGRESS=1
 
