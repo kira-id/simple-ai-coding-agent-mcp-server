@@ -1,9 +1,11 @@
 import * as fs from "fs";
 import * as path from "path";
+import { fileURLToPath } from "url";
 import * as yaml from "js-yaml";
 import type { Category } from "../types.js";
 
-const DATA_DIR = path.join(process.cwd(), "data", "categories");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.join(__dirname, "..", "..", "data", "categories");
 
 /**
  * Load a single category from YAML file
