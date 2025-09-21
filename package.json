@@ -1,6 +1,6 @@
 {
   "name": "@kira4i/mcp-kira",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "description": "An MCP server specifically designed for Next.js projects, exposing a dependency catalog organized by categories, plus tools to read/modify package.json.",
   "author": "Kira4I <founder@kira4i.com>",
@@ -41,7 +41,10 @@
     "tsx": "^4.19.2",
     "typescript": "^5.6.3"
   },
-  "files": ["dist", "data"],
+  "files": [
+    "dist",
+    "data"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
