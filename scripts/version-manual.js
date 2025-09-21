@@ -18,6 +18,8 @@ console.log('✅ No staged changes detected, proceeding with versioning...');
 try {
   execSync('npx standard-version --skip-commit', { stdio: 'inherit' });
   execSync('node scripts/sync-version.js', { stdio: 'inherit' });
+  execSync('git add package.json CHANGELOG.md mcp.json', { stdio: 'inherit' });
+  execSync('git commit -m "chore: release $(node -p "require(\'./package.json\').version")"', { stdio: 'inherit' });
   console.log('✅ Manual versioning completed successfully');
 } catch (error) {
   console.error('❌ Versioning failed:', error.message);
