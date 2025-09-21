@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.88](https://github.com/kira4i/kira4i-mcp-server/compare/v0.1.87...v0.1.88) (2025-09-21)
+
+
+### Miscellaneous Chores
+
+* release 0.1.87 ([da74fa2](https://github.com/kira4i/kira4i-mcp-server/commit/da74fa22eb884cab48925b30b296b5fdc79cbea2))
+
 ### [0.1.87](https://github.com/kira4i/kira4i-mcp-server/compare/v0.1.86...v0.1.87) (2025-09-21)
 
 
