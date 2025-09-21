@@ -1,6 +1,6 @@
 {
   "name": "@kira4i/mcp-kira",
-  "version": "0.1.73",
+  "version": "0.1.74",
   "type": "module",
   "description": "An MCP server that exposes a dependency catalog organized by categories, plus tools to read/modify package.json.",
   "author": "Kira4I <founder@kira4i.com>",
