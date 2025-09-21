@@ -1,6 +1,6 @@
 {
   "name": "kira4i-mcp-nextjs",
-  "version": "0.1.90",
+  "version": "0.1.91",
   "command": "node",
   "args": [
     "./dist/server.js"
