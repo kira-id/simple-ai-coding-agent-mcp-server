@@ -1,5 +1,16 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
+# Check if we're already in a version operation to prevent loops
+if [ -n "$VERSIONING_IN_PROGRESS" ]; then
+    echo "🔄 Skipping version script - already in progress"
+    exit 0
+fi
+
+echo "📝 Running automatic versioning after commit"
+export VERSIONING_IN_PROGRESS=1
+
 # Run automatic versioning after each commit
 npm run version --silent
+
+echo "✅ Version script completed"

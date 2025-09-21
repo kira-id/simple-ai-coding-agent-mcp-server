@@ -13,6 +13,5 @@
     {"type": "ci", "section": "Continuous Integration"}
   ],
   "scripts": {
-    "postchangelog": "auto-changelog -p"
   }
 }
