@@ -156,3 +156,5 @@ pnpm dev
 # Validate data files
 pnpm validate-data
 ```
+# Test commit to verify pre-commit hook fix
+# Test commit to verify pre-commit hook fix

@@ -1,5 +1,4 @@
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
+#!/usr/bin/env sh
 
 # Check if we're already in a version operation to prevent loops
 if [ -n "$VERSIONING_IN_PROGRESS" ]; then
@@ -10,8 +9,8 @@ fi
 echo "📝 Running automatic versioning before commit"
 export VERSIONING_IN_PROGRESS=1
 
-# Run automatic versioning before each commit
-npm run version
+# Run automatic versioning without committing
+npx standard-version --skip-commit && node scripts/sync-version.js
 
 echo "✅ Version script completed"
 
