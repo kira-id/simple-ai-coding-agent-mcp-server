@@ -107,41 +107,7 @@ console.log(outcome.added, outcome.changed);
 
 ## Publishing
 
-This package is published to npm as `@kira4i/mcp-kira`.
-
-### Versioning
-
-This project uses automatic versioning based on conventional commit messages:
-
-- `feat:` - Minor version bump
-- `fix:` - Patch version bump
-- `BREAKING CHANGE:` - Major version bump
-
-**Note:** A git post-commit hook automatically runs versioning after each commit, so you don't need to manually run `npm run version`.
-
-### Release Process
-
-```bash
-# Make sure you're on the main branch and all changes are committed
-git checkout main
-git pull origin main
-
-# Run the automated versioning and changelog generation
-npm run version
-
-# Push the changes and tags
-npm run release
-```
-
-### Publishing to npm
-
-```bash
-# Build the package
-npm run build
-
-# Publish to npm (requires npm login)
-npm run publish
-```
+This package is published to npm as `@kira4i/mcp-kira`. Manual publishing process required.
 
 ### Local Development
 
