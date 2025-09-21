@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.79](https://github.com/kira4i/kira4i-mcp-server/compare/v0.1.78...v0.1.79) (2025-09-21)
+
+
+### Bug Fixes
+
+* commit staged changes after hook conflict ([07f648e](https://github.com/kira4i/kira4i-mcp-server/commit/07f648ea88312f185006da61da36a538de4161a3))
+* prevent ref lock issues in pre-commit hook by skipping versioning when staged changes exist ([f336496](https://github.com/kira4i/kira4i-mcp-server/commit/f336496e7fd040feeed8752464279560b6323742))
+
 ### [0.1.78](https://github.com/kira4i/kira4i-mcp-server/compare/v0.1.77...v0.1.78) (2025-09-21)
 
 ### [0.1.77](https://github.com/kira4i/kira4i-mcp-server/compare/v0.1.76...v0.1.77) (2025-09-21)
