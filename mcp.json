@@ -1,6 +1,6 @@
 {
   "name": "mcp-kira",
-  "version": "0.1.79",
+  "version": "0.1.82",
   "command": "node",
   "args": [
     "./dist/server.js"
