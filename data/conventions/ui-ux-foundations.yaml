@@ -1,0 +1,30 @@
+key: "ui-ux-foundations"
+title: "UI & UX Foundations"
+description: "Deliver expressive, modern interfaces using React, Tailwind CSS, and shadcn/ui while leaning on ecosystem libraries."
+scope:
+  - "Marketing and product surfaces built with React and Next.js"
+  - "Teams standardizing on Tailwind CSS and shadcn/ui"
+tags:
+  - ui
+  - ux
+  - tailwind
+  - shadcn
+guidelines:
+  - id: "react-tailwind-stack"
+    level: "must"
+    statement: "Build UI with React plus Tailwind CSS and prefer shadcn/ui components over custom styling."
+    details: "Accelerates delivery with well-tested patterns while keeping styling consistent."
+    references:
+      - "https://ui.shadcn.com/docs"
+  - id: "expressive-modern-design"
+    level: "must"
+    statement: "Craft clean, contemporary visuals with thoughtful spacing, typography, and motion that reflect current UI/UX best practices."
+    details: "Maintains a polished look-and-feel that aligns with modern product expectations."
+  - id: "library-first"
+    level: "should"
+    statement: "Reach for reputable libraries before writing custom utilities when they improve quality or speed."
+    details: "Reduces maintenance burden and leverages community-tested solutions."
+  - id: "consistent-theming"
+    level: "should"
+    statement: "Centralize design tokens and shared styling primitives so experiences remain cohesive across features."
+    details: "Prevents visual drift and simplifies brand-wide updates."

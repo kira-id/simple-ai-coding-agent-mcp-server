@@ -1,0 +1,24 @@
+key: "navigation-and-hyperlinks"
+title: "Navigation & Hyperlink Strategy"
+description: "Use framework-aware navigation while weaving hyperlink pathways that keep users oriented."
+scope:
+  - "Next.js applications with rich internal navigation"
+  - "Content-heavy sites that benefit from cross-linking"
+tags:
+  - navigation
+  - accessibility
+guidelines:
+  - id: "next-link-routing"
+    level: "must"
+    statement: "Use `next/link`'s `<Link>` component or the `useRouter` hook for internal navigation instead of raw `<a>` tags."
+    details: "Preserves client-side routing benefits like prefetching and prevents full page reloads."
+    references:
+      - "https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating"
+  - id: "hyperlink-oriented-content"
+    level: "should"
+    statement: "Connect related content with clear hyperlinks and avoid dead ends in the user journey."
+    details: "Supports information discovery and SEO while keeping users engaged."
+  - id: "narrative-routing"
+    level: "should"
+    statement: "When creating new routes, provide contextual links back to parent views or key tasks."
+    details: "Maintains orientation within an intentionally shallow routing tree."

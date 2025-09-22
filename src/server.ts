@@ -2,8 +2,11 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { listCategories, categories as CATALOG } from "./data/index.js";
+import { listConventionSets, resolveConventionKeys } from "./conventions/index.js";
 import { mergeFromCategories } from "./tools/merge.js";
 import { buildCategorySelectionPrompt } from "./tools/prompt.js";
+import { buildConventionSelectionPrompt } from "./tools/conventionSelectionPrompt.js";
+import { buildConventionsPrompt } from "./tools/conventionsPrompt.js";
 import { applyPlanToPackageJson, readCurrentDependencies } from "./tools/packageJson.js";
 // Parse command line arguments
 const args = process.argv.slice(2);
@@ -40,6 +43,78 @@ server.registerTool(
   async ({ workflowGuidance }: { workflowGuidance?: string }) => {
     const text = buildCategorySelectionPrompt(workflowGuidance);
     return { content: [{ type: "text", text }] };
+  }
+);
+
+server.registerTool(
+  "conventions_selection_prompt",
+  {
+    description: "Get a ready-to-use prompt for an LLM to choose convention sets from the catalog.",
+    inputSchema: {
+      workflowGuidance: z.string().optional()
+    }
+  },
+  async ({ workflowGuidance }: { workflowGuidance?: string }) => {
+    const text = buildConventionSelectionPrompt(workflowGuidance);
+    return { content: [{ type: "text", text }] };
+  }
+);
+
+server.registerTool(
+  "list_conventions",
+  {
+    description: "List all convention sets that can inform AGENTS.md or workflow prompts.",
+    inputSchema: {}
+  },
+  async () => {
+    const payload = { conventions: listConventionSets() };
+    return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] };
+  }
+);
+
+server.registerTool(
+  "conventions_prompt",
+  {
+    description: "Get a formatted conventions prompt. Pass convention keys to scope the output.",
+    inputSchema: {
+      keys: z.array(z.string()).optional(),
+      intro: z.string().optional(),
+      includeCatalog: z.boolean().optional(),
+      headingLevel: z.number().int().min(1).max(6).optional()
+    }
+  },
+  async ({ keys, intro, includeCatalog, headingLevel }: { keys?: string[]; intro?: string; includeCatalog?: boolean; headingLevel?: number }) => {
+    const text = buildConventionsPrompt(keys, { intro, includeCatalog, headingLevel });
+    return { content: [{ type: "text", text }] };
+  }
+);
+
+server.registerTool(
+  "resolve_conventions",
+  {
+    description: "Resolve detailed guideline sets for the provided convention keys.",
+    inputSchema: {
+      keys: z.array(z.string()).min(1, "Provide at least one convention key.")
+    }
+  },
+  async ({ keys }: { keys: string[] }) => {
+    const { sets, missing } = resolveConventionKeys(keys);
+    if (missing.length) {
+      return {
+        content: [{
+          type: "text",
+          text: `Unknown convention keys: ${missing.join(", ")}`
+        }]
+      };
+    }
+
+    const payload = {
+      conventions: sets
+    };
+
+    return {
+      content: [{ type: "text", text: JSON.stringify(payload, null, 2) }]
+    };
   }
 );
 

@@ -1,0 +1,33 @@
+key: "next-app-architecture"
+title: "Next.js App Router Architecture"
+description: "Structure Next.js features around the App Router with lean route files and feature-driven modules."
+scope:
+  - "Next.js 13+ projects using the App Router"
+  - "Product teams building consolidated, SPA-like flows"
+tags:
+  - nextjs
+  - architecture
+  - routing
+guidelines:
+  - id: "route-entry-default"
+    level: "must"
+    statement: "Author new routes in `src/app/**/page.tsx` by default and extract child components only when you gain reuse or clarity."
+    details: "Keeps route entry points authoritative while preventing unnecessary fragmentation of the UI tree."
+  - id: "app-router-only"
+    level: "must"
+    statement: "Use the App Router (`app/` directory) exclusively; do not scaffold `pages/` or legacy routing modules."
+    details: "Ensures alignment with modern Next.js features like Server Components, layouts, and streaming."
+    references:
+      - "https://nextjs.org/docs/app"
+  - id: "lean-route-shells"
+    level: "must"
+    statement: "Keep files in `src/app` lean—compose feature UI via modules under `src/features` and leave routing files focused on layout and data wiring."
+    details: "Maintains a clean separation between navigation shells and feature logic, simplifying maintenance."
+  - id: "prefer-server-components"
+    level: "should"
+    statement: "Default to Server Components; add `'use client'` only when interactive state or browser-only APIs require it."
+    details: "Minimizes client bundle size and takes advantage of React Server Component ergonomics."
+  - id: "minimize-route-count"
+    level: "should"
+    statement: "Favor a single-page flow when practical; introduce additional routes only when UX or URL semantics demand it."
+    details: "Reduces navigation complexity and enables shared state across a primarily single-page experience."

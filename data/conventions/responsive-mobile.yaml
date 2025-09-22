@@ -1,0 +1,27 @@
+key: "responsive-mobile"
+title: "Responsive & Mobile Experience"
+description: "Guarantee accessible, touch-friendly layouts that adapt elegantly to any viewport or orientation."
+scope:
+  - "Consumer-facing web apps that must excel on phones and desktops"
+  - "Game-like experiences needing dependable viewport scaling"
+tags:
+  - responsive
+  - mobile
+  - accessibility
+guidelines:
+  - id: "all-screen-sizes"
+    level: "must"
+    statement: "Design every view to respond fluidly from small phones to ultra-wide displays, testing breakpoints across common device classes."
+    details: "Prevents layout collapse and ensures primary actions stay reachable."
+  - id: "keyboard-and-touch"
+    level: "must"
+    statement: "Support both keyboard and touch interaction, with comfortable hit targets and focus management."
+    details: "Delivers inclusive UX and meets accessibility expectations."
+  - id: "vertical-orientation"
+    level: "should"
+    statement: "Optimize for vertical play and reading orientations, keeping critical UI within thumb reach and maintaining content hierarchy."
+    details: "Aligns the experience with typical mobile usage patterns."
+  - id: "resolution-aspect-planning"
+    level: "should"
+    statement: "Plan layout, scaling, and asset rendering together so visuals remain crisp and proportionate across aspect ratios."
+    details: "Avoids stretched assets and inconsistent composition on large or unusual displays."

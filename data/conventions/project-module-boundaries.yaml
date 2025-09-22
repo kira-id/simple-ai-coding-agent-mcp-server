@@ -1,0 +1,35 @@
+key: "project-module-boundaries"
+title: "Project Module Boundaries"
+description: "Enforce clear separation between feature code, shared UI primitives, server utilities, and SQL assets."
+scope:
+  - "Large-scale React/Next.js codebases with multiple teams"
+  - "Projects using path aliases for maintainability"
+tags:
+  - architecture
+  - modules
+  - aliases
+guidelines:
+  - id: "feature-folders"
+    level: "must"
+    statement: "Group feature work under `src/features/<feature>` and split into `ui/`, `server/`, and `lib/` subfolders."
+    details: "Creates predictable boundaries for presentation, server logic, and shared helpers within a feature."
+  - id: "ui-primitives"
+    level: "must"
+    statement: "Keep reusable UI primitives inside `@ui/*` (`src/components`) and design them to stay presentational."
+    details: "Prevents shared components from picking up feature-specific state or side effects."
+  - id: "server-only-boundary"
+    level: "must"
+    statement: "House server-only modules in `@server/*` (`src/server/**`) and begin each file with `import 'server-only'`."
+    details: "Ensures Server Components stay isolated from client bundles and enforces execution context."
+  - id: "no-server-imports-in-client"
+    level: "must"
+    statement: "Disallow client components from importing anything under `@server/*`."
+    details: "Avoids bundling server code into the client and sidesteps runtime crashes."
+  - id: "sql-location"
+    level: "must"
+    statement: "Store all SQL migrations and statements under the `@sql` alias (`data/sql` or similar dedicated folder)."
+    details: "Keeps database artifacts discoverable and out of application runtime directories."
+  - id: "path-aliases"
+    level: "should"
+    statement: "Use the path aliases `@features/*`, `@server/*`, `@ui/*`, `@lib/*`, and `@sql/*` consistently in imports."
+    details: "Improves readability and makes refactors resilient to directory moves."

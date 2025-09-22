@@ -10,11 +10,26 @@ a category-selection prompt for LLMs, and tools to **read the current project's 
 
 - `list_categories` — returns the full catalog with per-category descriptions.
 - `selection_prompt` — returns a ready-to-use prompt to let the LLM pick categories from the catalog based on a task.
+- `list_conventions` — surfaces convention sets that encode Kira4i project guardrails.
+- `conventions_selection_prompt` — provides a ready-to-use prompt to choose the right convention sets for a task.
+- `conventions_prompt` — formats the requested convention sets into markdown ready for `AGENTS.md` or general workflow prompts.
+- `resolve_conventions` — returns the structured guideline data for chosen convention keys.
 - `resolve_dependencies` — merges dependencies/devDependencies for selected categories and returns a single plan.
 - `read_current_dependencies` — reads dependencies/devDependencies from `package.json` (if present).
 - `apply_dependencies_to_package_json` — creates/updates `package.json` by merging the resolved plan.
 
-Categories are split into individual YAML files under `data/categories/*` for readability and maintainability.
+Categories are split into individual YAML files under `data/categories/*` for readability and maintainability. Conventions live alongside them in `data/conventions/*` and can be stitched into prompts programmatically.
+
+### Convention Sets
+
+Each YAML file in `data/conventions` captures a thematic set of guardrails (e.g., Next.js architecture, Supabase usage, game rendering choices). They include:
+
+- A unique `key`, title, and description.  
+- `scope` entries describing when to apply the set.  
+- Optional tags for quick filtering.  
+- A `guidelines` array with levelled directives (`must`, `should`, `consider`) and rationale.
+
+Use `list_conventions` or import `buildConventionsPrompt` to weave these guardrails into `AGENTS.md`, onboarding guides, or per-feature workflows.
 
 > **Note:** All dependency categories are specifically curated for Next.js projects, providing essential and supplementary libraries to enhance Next.js applications with features like UI styling, state management, authentication, data validation, and specialized capabilities such as game development or data visualization.
 
@@ -62,6 +77,10 @@ This server exposes the following MCP tools:
 
 - **list_categories** → `{ categories: Array<{ key, description, dependencies, devDependencies }> }`  
 - **selection_prompt** → `{ text: string }` (also returned as a `text` content item)  
+- **list_conventions** → `{ conventions: Array<{ key, title, description, scope, guidelines }> }`  
+- **conventions_selection_prompt** → `{ text: string }` (returns the ready-to-use selection prompt)  
+- **conventions_prompt** (input: `{ keys?: string[], intro?: string, includeCatalog?: boolean, headingLevel?: number }`) → `{ text }`  
+- **resolve_conventions** (input: `{ keys: string[] }`) → `{ conventions: ConventionSet[] }`  
 - **resolve_dependencies** (input: `{ categories: string[] }`) → `{ dependencies, devDependencies, notes }`  
 - **read_current_dependencies** (input: `{ projectPath?: string }`) → `{ dependencies, devDependencies }`  
 - **apply_dependencies_to_package_json** (input: `{ categories?: string[], plan?: {dependencies,devDependencies}, projectPath?: string, createIfMissing?: boolean }`)  
@@ -77,6 +96,13 @@ This server exposes the following MCP tools:
 3. Call `resolve_dependencies` with the selected category keys to get a merged dependency plan.
 4. (Optional) Call `read_current_dependencies` to see what is already present in the repository.
 5. Call `apply_dependencies_to_package_json` with either `categories` or the `plan` from step 3.
+
+### Convention Workflow
+
+1. Call `list_conventions` to inspect the available guardrail sets.
+2. Hand the `conventions_selection_prompt` text to your LLM so it can pick the relevant convention keys for the task.
+3. Use `resolve_conventions` to fetch the structured guideline payload for the chosen keys (great for dashboards or auditing).
+4. Feed the same keys into `conventions_prompt` to get richly formatted guidance for `AGENTS.md` or other docs.
 
 ## Notes
 
@@ -111,11 +137,30 @@ import {
   listCategories,
   resolveDependenciesForCategoryKeys,
   resolveAndApply,
-  buildCategorySelectionPrompt
+  buildCategorySelectionPrompt,
+  buildConventionSelectionPrompt,
+  buildConventionsPrompt,
+  resolveConventionKeys
 } from "@kira4i/mcp-kira";
 
 // 1) let your agent decide categories using the prompt text
 const prompt = buildCategorySelectionPrompt("Use default conventions; add gamedev if building a game");
+
+// Let an agent auto-select convention sets for the task at hand
+const conventionSelector = buildConventionSelectionPrompt("Prioritise Supabase usage and game readiness when mentioned.");
+
+// Resolve structured guideline data (same shape the resolve_conventions tool returns)
+const { sets: conventionDetails } = resolveConventionKeys([
+  "next-app-architecture",
+  "project-module-boundaries"
+]);
+
+// Build a conventions prompt for AGENTS.md scaffolding
+const conventions = buildConventionsPrompt([
+  "next-app-architecture",
+  "project-module-boundaries",
+  "ui-ux-foundations"
+]);
 
 // 2) resolve only
 const plan = resolveDependenciesForCategoryKeys(["core-web-framework", "ui-styling-components"]);

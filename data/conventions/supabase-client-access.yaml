@@ -1,0 +1,27 @@
+key: "supabase-client-access"
+title: "Supabase Client Usage"
+description: "Rely on the Supabase JavaScript client with publishable credentials while keeping sensitive operations server-side."
+scope:
+  - "Apps integrating Supabase auth or data access from the browser"
+  - "Teams managing Supabase credentials via environment variables"
+tags:
+  - supabase
+  - data
+  - security
+guidelines:
+  - id: "client-only"
+    level: "must"
+    statement: "Use the Supabase client SDK, not the admin API, when running in the browser."
+    details: "Prevents exposing service role keys and aligns with security best practices."
+  - id: "publishable-env"
+    level: "must"
+    statement: "Load Supabase with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` from `.env`."
+    details: "Keeps configuration centralized and avoids hardcoding credentials."
+  - id: "env-validation"
+    level: "should"
+    statement: "Validate that required Supabase env vars are defined before bootstrapping the client."
+    details: "Surfaces misconfiguration early and prevents runtime failures."
+  - id: "server-side-privileged"
+    level: "should"
+    statement: "Perform privileged operations through server routes or actions rather than embedding additional secrets into the client."
+    details: "Maintains the principle of least privilege while preserving a lightweight client bundle."

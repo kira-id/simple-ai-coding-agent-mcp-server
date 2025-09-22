@@ -1,0 +1,23 @@
+key: "game-rendering-hybrid"
+title: "Hybrid Game Rendering"
+description: "Combine Pixi.js for 2D interfaces with Three.js for volumetric scenes when a project mixes dimensions."
+scope:
+  - "Games blending 3D worlds with 2D HUDs or overlays"
+  - "Teams orchestrating multiple rendering engines"
+tags:
+  - games
+  - hybrid
+  - rendering
+guidelines:
+  - id: "pixi-for-ui"
+    level: "must"
+    statement: "Use Pixi.js (via `@pixi/react`) for HUDs, menus, and other 2D overlays."
+    details: "Keeps interface layers performant and easy to iterate on."
+  - id: "three-for-3d"
+    level: "must"
+    statement: "Render 3D environments with Three.js and synchronize shared state with the Pixi layer through React."
+    details: "Ensures both rendering contexts stay in lockstep while leveraging their strengths."
+  - id: "clear-responsibilities"
+    level: "should"
+    statement: "Define ownership boundaries between 2D and 3D layers (input handling, z-order, asset loading) early in the project."
+    details: "Prevents cross-engine conflicts and simplifies debugging."

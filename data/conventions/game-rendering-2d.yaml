@@ -1,0 +1,22 @@
+key: "game-rendering-2d"
+title: "2D Game Rendering Stack"
+description: "Use Pixi.js with @pixi/react for pure 2D gameplay and overlays."
+scope:
+  - "Projects delivering exclusively 2D gameplay or HUDs"
+  - "Teams standardizing on WebGL-based sprite rendering"
+tags:
+  - games
+  - 2d
+  - pixi
+guidelines:
+  - id: "pixi-react"
+    level: "must"
+    statement: "Build the render loop with Pixi.js wrapped by `@pixi/react` components."
+    details: "Provides a declarative bridge between React state and GPU-accelerated sprites."
+    references:
+      - "https://pixijs.com/"
+      - "https://github.com/pixijs/pixi-react"
+  - id: "ui-hud"
+    level: "should"
+    statement: "Render UI overlays (HUD, menus) through `@pixi/react` so they share the same stage and coordinate system."
+    details: "Keeps interaction layers synchronized without extra DOM overlays."

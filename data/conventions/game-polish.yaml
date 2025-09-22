@@ -1,0 +1,23 @@
+key: "game-polish"
+title: "Game Feel & Precision"
+description: "Align gameplay interactions with visuals so collisions, scaling, and orientation feel intentional across devices."
+scope:
+  - "Interactive game-like experiences delivered via the web"
+  - "Teams balancing desktop and mobile players"
+tags:
+  - games
+  - physics
+  - responsiveness
+guidelines:
+  - id: "precise-collisions"
+    level: "must"
+    statement: "Align hitboxes exactly with their rendered sprites or meshes, updating bounds whenever art changes."
+    details: "Prevents invisible collisions and keeps gameplay fair."
+  - id: "layout-scaling"
+    level: "should"
+    statement: "Validate gameplay layout across device classes so interactions remain legible after responsive scaling."
+    details: "Ensures core mechanics stay playable regardless of screen size."
+  - id: "orientation-support"
+    level: "should"
+    statement: "Support vertical play modes when possible, adjusting camera framing and controls for portrait orientation."
+    details: "Lets mobile users enjoy the game without forced rotation."

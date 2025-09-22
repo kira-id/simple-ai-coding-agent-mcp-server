@@ -1,0 +1,21 @@
+key: "game-rendering-3d"
+title: "3D Game Rendering Stack"
+description: "Power any 3D scene with Three.js, layering UI through React as needed."
+scope:
+  - "Experiences featuring volumetric scenes or camera movement"
+  - "Hybrid stacks where React orchestrates Three.js"
+tags:
+  - games
+  - 3d
+  - threejs
+guidelines:
+  - id: "threejs-core"
+    level: "must"
+    statement: "Adopt Three.js as the rendering engine for any 3D elements."
+    details: "Delivers mature tooling for meshes, lighting, and shaders across browsers."
+    references:
+      - "https://threejs.org/"
+  - id: "react-integration"
+    level: "should"
+    statement: "Use React-friendly bindings (e.g., react-three-fiber) to manage Three.js scenes when it improves developer ergonomics."
+    details: "Keeps declarative patterns consistent with the rest of the stack."

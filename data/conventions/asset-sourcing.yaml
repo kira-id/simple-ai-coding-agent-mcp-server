@@ -1,0 +1,27 @@
+key: "asset-sourcing"
+title: "Asset Sourcing & Generation"
+description: "Ship only production-ready assets or procedurally generated substitutes—never placeholders or data URLs."
+scope:
+  - "Web or game surfaces that rely on imagery, audio, or sprites"
+  - "Teams standardizing asset pipelines"
+tags:
+  - assets
+  - games
+  - media
+guidelines:
+  - id: "no-placeholders"
+    level: "must"
+    statement: "Remove placeholder paths and dead links; every referenced asset must exist and load correctly."
+    details: "Prevents broken visuals and demo-only artifacts from reaching users."
+  - id: "no-data-urls"
+    level: "must"
+    statement: "Do not embed assets as `data:` URLs; serve files from the CDN, public folder, or streaming pipelines instead."
+    details: "Keeps bundles small and caching effective."
+  - id: "real-assets"
+    level: "must"
+    statement: "Use production-ready assets from trusted sources or internally approved CDNs."
+    details: "Ensures licensing compliance and predictable rendering quality."
+  - id: "procedural-generation"
+    level: "should"
+    statement: "When assets are missing, implement procedural generation so the experience remains complete."
+    details: "Avoids blocking progress while still delivering a cohesive experience."
