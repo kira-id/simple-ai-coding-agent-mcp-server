@@ -17,6 +17,7 @@ a category-selection prompt for LLMs, and tools to **read the current project's 
 - `resolve_dependencies` — merges dependencies/devDependencies for selected categories and returns a single plan.
 - `read_current_dependencies` — reads dependencies/devDependencies from `package.json` (if present).
 - `apply_dependencies_to_package_json` — creates/updates `package.json` by merging the resolved plan.
+- `run_lint_checks` — runs lint-staged commands on changed files and returns error summary.
 
 Categories are split into individual YAML files under `data/categories/*` for readability and maintainability. Conventions live alongside them in `data/conventions/*` and can be stitched into prompts programmatically.
 
@@ -83,8 +84,9 @@ This server exposes the following MCP tools:
 - **resolve_conventions** (input: `{ keys: string[] }`) → `{ conventions: ConventionSet[] }`  
 - **resolve_dependencies** (input: `{ categories: string[] }`) → `{ dependencies, devDependencies, notes }`  
 - **read_current_dependencies** (input: `{ projectPath?: string }`) → `{ dependencies, devDependencies }`  
-- **apply_dependencies_to_package_json** (input: `{ categories?: string[], plan?: {dependencies,devDependencies}, projectPath?: string, createIfMissing?: boolean }`)  
+- **apply_dependencies_to_package_json** (input: `{ categories?: string[], plan?: {dependencies,devDependencies}, projectPath?: string, createIfMissing?: boolean }`)
   → `{ created, updated, before, after, added, changed }`
+- **run_lint_checks** (input: `{ projectPath?: string }`) → `{ errors: Array<{ command: string, errors: Array<{ file: string | null, message: string }> }> }`
 
 > Either pass `categories` to compute a plan server-side, or pass a `plan` you computed with `resolve_dependencies`.
 > If `package.json` is missing and `createIfMissing` is `true` (default), a minimal one is created.

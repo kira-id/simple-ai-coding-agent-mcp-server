@@ -8,6 +8,7 @@ import { buildCategorySelectionPrompt } from "./tools/prompt.js";
 import { buildConventionSelectionPrompt } from "./tools/conventionSelectionPrompt.js";
 import { buildConventionsPrompt } from "./tools/conventionsPrompt.js";
 import { applyPlanToPackageJson, readCurrentDependencies } from "./tools/packageJson.js";
+import { getLintChecks } from "./tools/lintChecks.js";
 // Parse command line arguments
 const args = process.argv.slice(2);
 const disableReadDeps = args.includes('--disable-read-deps');
@@ -206,6 +207,24 @@ if (!disableApplyDeps) {
     }
   );
 }
+server.registerTool(
+  "run_lint_checks",
+  {
+    description: "Run lint-staged commands on changed files and return error summary.",
+    inputSchema: {
+      projectPath: z.string().default(".")
+    }
+  },
+  async ({ projectPath }: { projectPath: string }) => {
+    try {
+      const result = await getLintChecks(projectPath);
+      return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
+    } catch (error: any) {
+      return { content: [{ type: "text", text: `Error: ${error.message}` }] };
+    }
+  }
+);
+
 
 async function main() {
   const transport = new StdioServerTransport();
