@@ -182,19 +182,23 @@ if (!disableApplyDeps) {
   server.registerTool(
     "apply_dependencies_to_package_json",
     {
-      description: "Create or update package.json to include dependencies/devDependencies. Pass either categories or an explicit plan.",
+      description: "Create or update package.json to include dependencies/devDependencies. Pass either categories or an explicit plan as a JSON string.",
       inputSchema: {
         projectPath: z.string().default("."),
         createIfMissing: z.boolean().default(true),
         categories: z.array(z.string()).optional(),
-        plan: z.object({
-          dependencies: z.record(z.string()),
-          devDependencies: z.record(z.string())
-        }).optional()
+        plan: z.string().optional()
       }
     },
-    async ({ projectPath, createIfMissing, categories, plan }: { projectPath: string, createIfMissing: boolean, categories?: string[], plan?: any }) => {
-      let currentPlan = plan;
+    async ({ projectPath, createIfMissing, categories, plan }: { projectPath: string, createIfMissing: boolean, categories?: string[], plan?: string }) => {
+      let currentPlan: any = null;
+      if (plan) {
+        try {
+          currentPlan = JSON.parse(plan);
+        } catch (e) {
+          return { content: [{ type: "text", text: "Invalid plan JSON string." }] };
+        }
+      }
       if (!currentPlan && categories && categories.length) {
         const chosen = categories.map((k: string) => CATALOG[k]).filter(Boolean);
         currentPlan = mergeFromCategories(chosen as any);
