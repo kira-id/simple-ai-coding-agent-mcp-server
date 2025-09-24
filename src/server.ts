@@ -188,8 +188,8 @@ if (!disableApplyDeps) {
         createIfMissing: z.boolean().default(true),
         categories: z.array(z.string()).optional(),
         plan: z.object({
-          dependencies: z.record(z.object({ version: z.string(), mainUse: z.string(), docs: z.string() })),
-          devDependencies: z.record(z.object({ version: z.string(), mainUse: z.string(), docs: z.string() }))
+          dependencies: z.record(z.string()),
+          devDependencies: z.record(z.string())
         }).optional()
       }
     },
@@ -198,6 +198,13 @@ if (!disableApplyDeps) {
       if (!currentPlan && categories && categories.length) {
         const chosen = categories.map((k: string) => CATALOG[k]).filter(Boolean);
         currentPlan = mergeFromCategories(chosen as any);
+      }
+      if (currentPlan && typeof Object.values(currentPlan.dependencies || {})[0] === 'string') {
+        // Convert simplified plan (version strings) to full Plan (PkgInfo objects)
+        currentPlan = {
+          dependencies: Object.fromEntries(Object.entries(currentPlan.dependencies).map(([k, v]) => [k, { version: v as string, mainUse: '', docs: '' }])),
+          devDependencies: Object.fromEntries(Object.entries(currentPlan.devDependencies || {}).map(([k, v]) => [k, { version: v as string, mainUse: '', docs: '' }]))
+        };
       }
       if (!currentPlan) {
         return { content: [{ type: "text", text: "Provide either categories or plan." }] };

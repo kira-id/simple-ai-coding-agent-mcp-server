@@ -61,7 +61,8 @@ export async function getLintChecks(projectPath: string = "."): Promise<{ errors
       // Merge and dedupe
       changedFiles = [...new Set([...changedFiles, ...untrackedFiles].filter(Boolean))];
     } catch (error) {
-      throw new Error("Could not get changed files. Are you in a git repository?");
+      // If git commands fail (e.g., git not installed or not a repo), return empty
+      changedFiles = [];
     }
 
     if (changedFiles.length === 0) {
