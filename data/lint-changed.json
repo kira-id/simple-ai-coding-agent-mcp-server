@@ -9,7 +9,7 @@
     ],
     "src/**/*.{ts,tsx}": [
       "npx eslint --ext .ts,.tsx --fix --cache --cache-location .eslintcache --cache-strategy content",
-      "sh -c 'if [ $# -gt 0 ]; then npx tsc --noEmit --jsx preserve --skipLibCheck \"$@\"; else npx tsc --noEmit -p tsconfig.json; fi' --"
+      "npx tsc --noEmit --jsx preserve --skipLibCheck"
     ]
   }
 }
