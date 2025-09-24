@@ -1,15 +1,15 @@
 {
   "lint-staged": {
     "**/*.{js,jsx,ts,tsx}": [
-      "prettier --write"
+      "npx prettier --write"
     ],
     "**/*.css": [
-      "stylelint --fix",
-      "prettier --write"
+      "npx stylelint --fix",
+      "npx prettier --write"
     ],
     "src/**/*.{ts,tsx}": [
-      "NODE_OPTIONS=--max-old-space-size=4096 eslint --ext .ts,.tsx --fix --cache --cache-location .eslintcache --cache-strategy content",
-      "NODE_OPTIONS=--max-old-space-size=4096 sh -c 'if [ $# -gt 0 ]; then tsc --noEmit --jsx preserve --skipLibCheck \"$@\"; else tsc --noEmit -p tsconfig.json; fi' --"
+      "NODE_OPTIONS=--max-old-space-size=4096 npx eslint --ext .ts,.tsx --fix --cache --cache-location .eslintcache --cache-strategy content",
+      "NODE_OPTIONS=--max-old-space-size=4096 sh -c 'if [ $# -gt 0 ]; then npx tsc --noEmit --jsx preserve --skipLibCheck \"$@\"; else npx tsc --noEmit -p tsconfig.json; fi' --"
     ]
   }
 }
