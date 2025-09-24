@@ -1,16 +1,15 @@
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
-import * as yaml from "js-yaml";
 import type { ConventionSet } from "../types.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, "..", "..", "data", "conventions");
+const DATA_DIR = path.join(__dirname, "..", "..", "dist", "data", "conventions");
 
 export function loadConvention(filename: string): ConventionSet {
-  const filePath = path.join(DATA_DIR, filename);
+  const filePath = path.join(DATA_DIR, filename.replace(/\.ya?ml$/, ".json"));
   const content = fs.readFileSync(filePath, "utf8");
-  const data = yaml.load(content) as ConventionSet;
+  const data = JSON.parse(content) as ConventionSet;
   return data;
 }
 
@@ -23,7 +22,7 @@ export function loadAllConventions(): Record<string, ConventionSet> {
 
   const files = fs.readdirSync(DATA_DIR);
   for (const file of files) {
-    if (file.endsWith(".yaml") || file.endsWith(".yml")) {
+    if (file.endsWith(".json")) {
       try {
         const convention = loadConvention(file);
         conventions[convention.key] = convention;
@@ -40,5 +39,5 @@ export function getConventionFiles(): string[] {
   if (!fs.existsSync(DATA_DIR)) {
     return [];
   }
-  return fs.readdirSync(DATA_DIR).filter(f => f.endsWith(".yaml") || f.endsWith(".yml"));
+  return fs.readdirSync(DATA_DIR).filter(f => f.endsWith(".json"));
 }

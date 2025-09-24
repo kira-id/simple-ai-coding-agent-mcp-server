@@ -1,24 +1,24 @@
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
-import * as yaml from "js-yaml";
+
 import type { Category } from "../types.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, "..", "..", "data", "categories");
+const DATA_DIR = path.join(__dirname, "..", "..", "dist", "data", "categories");
 
 /**
- * Load a single category from YAML file
+ * Load a single category from JSON file
  */
 export function loadCategory(filename: string): Category {
-  const filePath = path.join(DATA_DIR, filename);
+  const filePath = path.join(DATA_DIR, filename.replace(/\.ya?ml$/, ".json"));
   const content = fs.readFileSync(filePath, "utf8");
-  const data = yaml.load(content) as Category;
+  const data = JSON.parse(content) as Category;
   return data;
 }
 
 /**
- * Load all categories from YAML files
+ * Load all categories from JSON files
  */
 export function loadAllCategories(): Record<string, Category> {
   const categories: Record<string, Category> = {};
@@ -30,7 +30,7 @@ export function loadAllCategories(): Record<string, Category> {
   const files = fs.readdirSync(DATA_DIR);
 
   for (const file of files) {
-    if (file.endsWith(".yaml") || file.endsWith(".yml")) {
+    if (file.endsWith(".json")) {
       try {
         const category = loadCategory(file);
         categories[category.key] = category;
@@ -50,5 +50,5 @@ export function getCategoryFiles(): string[] {
   if (!fs.existsSync(DATA_DIR)) {
     return [];
   }
-  return fs.readdirSync(DATA_DIR).filter(f => f.endsWith(".yaml") || f.endsWith(".yml"));
+  return fs.readdirSync(DATA_DIR).filter(f => f.endsWith(".json"));
 }
