@@ -221,7 +221,7 @@ if (!disableApplyDeps) {
 server.registerTool(
   "run_lint_checks",
   {
-    description: "Run lint-staged commands on changed files and return error summary.",
+    description: "Run lint-staged commands for static code analysis on changed files and return error summary.",
     inputSchema: {
       projectPath: z.string().default(".")
     }
