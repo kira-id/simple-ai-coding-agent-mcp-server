@@ -1,6 +1,6 @@
 {
   "name": "@kira4i/mcp-kira",
-  "version": "0.2.19",
+  "version": "0.2.20",
   "type": "module",
   "description": "An MCP server specifically designed for Next.js projects, exposing a dependency catalog organized by categories, plus tools to read/modify package.json.",
   "author": "Kira4I <founder@kira4i.com>",
@@ -13,6 +13,7 @@
     "start": "node dist/server.js",
     "build": "pnpm run prebuild && tsc -p .",
     "prebuild": "tsx scripts/prebuild.ts",
+    "prepare": "pnpm run build",
     "typecheck": "tsc --noEmit",
     "validate-data": "tsx -e \"import('./src/data/validator.ts').then(m => console.log(JSON.stringify(m.getValidationSummary(), null, 2)))\"",
     "install-deps": "pnpm install",
