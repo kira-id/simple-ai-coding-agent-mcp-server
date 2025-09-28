@@ -9,6 +9,8 @@ import { buildConventionSelectionPrompt } from "./tools/conventionSelectionPromp
 import { buildConventionsPrompt } from "./tools/conventionsPrompt.js";
 import { applyPlanToPackageJson, readCurrentDependencies } from "./tools/packageJson.js";
 import { getLintChecks } from "./tools/lintChecks.js";
+import { spawnSync } from "child_process";
+
 // Parse command line arguments
 const args = process.argv.slice(2);
 const disableReadDeps = args.includes('--disable-read-deps');
@@ -232,6 +234,28 @@ server.registerTool(
       return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
     } catch (error: any) {
       return { content: [{ type: "text", text: `Error: ${error.message}` }] };
+    }
+  }
+);
+
+server.registerTool(
+  "run_build",
+  {
+    description: "Execute the project build process to compile TypeScript and validate the repository for errors before runtime. Used by coding agents to test for issues.",
+    inputSchema: {
+      projectPath: z.string().default(".")
+    }
+  },
+  async ({ projectPath }: { projectPath: string }) => {
+    try {
+      const result = spawnSync("pnpm", ["run", "build"], {
+        cwd: projectPath,
+        encoding: "utf8"
+      });
+      const output = `${result.stdout || ""}${result.stderr || ""}`;
+      return { content: [{ type: "text", text: `Build ${result.status === 0 ? "successful" : "failed"}:\n${output}` }] };
+    } catch (error: any) {
+      return { content: [{ type: "text", text: `Error running build: ${error.message}` }] };
     }
   }
 );

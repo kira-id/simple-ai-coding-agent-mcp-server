@@ -1,15 +1,15 @@
 {
   "lint-staged": {
     "**/*.{js,jsx,ts,tsx}": [
-      "pnpm -g prettier --write"
+      "pnpm prettier --write"
     ],
     "**/*.css": [
-      "pnpm -g stylelint --fix",
-      "pnpm -g prettier --write"
+      "pnpm stylelint --fix",
+      "pnpm prettier --write"
     ],
     "src/**/*.{ts,tsx}": [
-      "pnpm -g eslint --ext .ts,.tsx --fix --cache --cache-location .eslintcache --cache-strategy content",
-      "pnpm -g tsc --noEmit --jsx preserve --skipLibCheck"
+      "pnpm eslint --ext .ts,.tsx --fix --cache --cache-location .eslintcache --cache-strategy content",
+      "pnpm tsc --noEmit --jsx preserve --skipLibCheck"
     ]
   }
 }
