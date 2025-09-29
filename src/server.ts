@@ -248,6 +248,15 @@ server.registerTool(
   },
   async ({ projectPath }: { projectPath: string }) => {
     try {
+      const installResult = spawnSync("pnpm", ["install"], {
+        cwd: projectPath,
+        encoding: "utf8"
+      });
+      if (installResult.status !== 0) {
+        const installOutput = `${installResult.stdout || ""}${installResult.stderr || ""}`;
+        return { content: [{ type: "text", text: `Install failed:\n${installOutput}` }] };
+      }
+
       const result = spawnSync("pnpm", ["run", "build"], {
         cwd: projectPath,
         encoding: "utf8"
