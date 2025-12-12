@@ -1,6 +1,6 @@
-# Simple AI Coding Agent MCP Server
+# MCP Server for AI-Driven Next.js Project Management
 
-A lightweight **Model Context Protocol (MCP)** server designed to help AI coding agents manage Next.js projects by providing curated dependency categories, convention sets, and tools to read and update `package.json` files. This server enables AI agents to make informed decisions about project dependencies and conventions without manual intervention.
+A lightweight **Model Context Protocol (MCP)** server that helps AI coding agents manage Next.js projects by providing curated dependency categories, convention sets, and tools to read and update `package.json` files. This server enables AI agents to make informed decisions about project dependencies and conventions without manual intervention.
 
 ## Why This Repository
 
@@ -27,7 +27,7 @@ The server is built with TypeScript and uses the `@modelcontextprotocol/sdk` to 
 
 ## Quick Start
 
-To get started with the Simple AI Coding Agent MCP Server, follow these steps:
+To get started with the MCP Server for AI-Driven Next.js Project Management, follow these steps:
 
 1. **Install Dependencies**:
    ```bash
@@ -140,7 +140,7 @@ This server exposes the following MCP tools:
 
 ## Development Progress
 
-The Simple AI Coding Agent MCP Server is actively maintained and updated. Here are some of the recent developments:
+The MCP Server for AI-Driven Next.js Project Management is actively maintained and updated. Here are some of the recent developments:
 
 - **Dependency Management**: AI agents can now list, select, and apply dependency categories to the project's `package.json` file.
 - **Convention Enforcement**: AI agents can list, select, and apply convention sets to the project's configuration.
@@ -149,7 +149,7 @@ The Simple AI Coding Agent MCP Server is actively maintained and updated. Here a
 
 ## What This Repository Not Yet Solved
 
-While the Simple AI Coding Agent MCP Server provides a robust set of tools for managing Next.js projects, there are still some areas that need improvement:
+While the MCP Server for AI-Driven Next.js Project Management provides a robust set of tools for managing Next.js projects, there are still some areas that need improvement:
 
 - **Automatic Dependency Installation**: The server currently does not install packages; it only maintains `package.json`. After applying, you need to run your package manager manually.
 - **Advanced Convention Management**: While the server provides basic convention management, more advanced features like automatic convention enforcement and validation are still in development.
@@ -157,7 +157,7 @@ While the Simple AI Coding Agent MCP Server provides a robust set of tools for m
 
 ## Contributing
 
-We welcome contributions from the community! If you'd like to contribute to the Simple AI Coding Agent MCP Server, please follow these steps:
+We welcome contributions from the community! If you'd like to contribute to the MCP Server for AI-Driven Next.js Project Management, please follow these steps:
 
 1. **Fork the Repository**: Create a fork of the repository on GitHub.
 2. **Create a Feature Branch**: Create a new branch for your feature or bug fix.
@@ -168,4 +168,4 @@ For more detailed information on contributing, please see the [CONTRIBUTING.md](
 
 ## License
 
-The Simple AI Coding Agent MCP Server is licensed under the Apache License 2.0. For more information, please see the [LICENSE](LICENSE) file.
+The MCP Server for AI-Driven Next.js Project Management is licensed under the Apache License 2.0. For more information, please see the [LICENSE](LICENSE) file.
