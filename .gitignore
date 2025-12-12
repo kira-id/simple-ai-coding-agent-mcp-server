@@ -81,3 +81,4 @@ coverage/
 
 # Data validation artifacts
 validation-report.json
+.aider*
