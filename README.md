@@ -1,59 +1,98 @@
-# Kira4i MCP Server for Next.js
+# Simple AI Coding Agent MCP Server
 
-An **MCP (Model Context Protocol)** server specifically designed for **Next.js projects**, exposing a curated dependency catalog organized by categories,
-a category-selection prompt for LLMs, and tools to **read the current project's dependencies** and
-**apply/merge recommended dependencies into `package.json`** (creating it if missing).
+A lightweight **Model Context Protocol (MCP)** server designed to help AI coding agents manage Next.js projects by providing curated dependency categories, convention sets, and tools to read and update `package.json` files. This server enables AI agents to make informed decisions about project dependencies and conventions without manual intervention.
 
-> Built with TypeScript and [`@modelcontextprotocol/sdk`](https://www.npmjs.com/package/@modelcontextprotocol/sdk).
+## Why This Repository
 
-## Features
+This repository provides a structured way for AI coding agents to:
+- **Discover and select** appropriate dependency categories for Next.js projects.
+- **Apply conventions** that align with project requirements and best practices.
+- **Read and update** `package.json` files programmatically.
+- **Run lint checks** to ensure code quality and consistency.
 
-- `list_categories` — returns the full catalog with per-category descriptions.
-- `selection_prompt` — returns a ready-to-use prompt to let the LLM pick categories from the catalog based on a task.
-- `list_conventions` — surfaces convention sets that encode Kira4i project guardrails.
-- `conventions_selection_prompt` — provides a ready-to-use prompt to choose the right convention sets for a task.
-- `conventions_prompt` — formats the requested convention sets into markdown ready for `AGENTS.md` or general workflow prompts.
-- `resolve_conventions` — returns the structured guideline data for chosen convention keys.
-- `resolve_dependencies` — merges dependencies/devDependencies for selected categories and returns a single plan.
-- `read_current_dependencies` — reads dependencies/devDependencies from `package.json` (if present).
-- `apply_dependencies_to_package_json` — creates/updates `package.json` by merging the resolved plan.
-- `run_lint_checks` — runs lint-staged commands on changed files and returns error summary.
+By using this MCP server, AI agents can focus on solving problems rather than managing project setup and configuration.
 
-Categories are split into individual YAML files under `data/categories/*` for readability and maintainability. Conventions live alongside them in `data/conventions/*` and can be stitched into prompts programmatically.
+## Background
 
-### Convention Sets
+In AI-driven development workflows, agents often need to make decisions about project dependencies and conventions. This MCP server acts as a bridge between AI agents and the project's configuration, providing a structured way to manage dependencies and conventions.
 
-Each YAML file in `data/conventions` captures a thematic set of guardrails (e.g., Next.js architecture, Supabase usage, game rendering choices). They include:
+The server is built with TypeScript and uses the `@modelcontextprotocol/sdk` to expose tools that AI agents can use to interact with the project's configuration.
 
-- A unique `key`, title, and description.  
-- `scope` entries describing when to apply the set.  
-- Optional tags for quick filtering.  
-- A `guidelines` array with levelled directives (`must`, `should`, `consider`) and rationale.
+## Use Cases
 
-Use `list_conventions` or import `buildConventionsPrompt` to weave these guardrails into `AGENTS.md`, onboarding guides, or per-feature workflows.
+1. **Dependency Management**: AI agents can list available dependency categories, select the appropriate ones, and apply them to the project's `package.json` file.
+2. **Convention Enforcement**: AI agents can list available convention sets, select the relevant ones, and apply them to the project's configuration.
+3. **Code Quality**: AI agents can run lint checks to ensure code quality and consistency.
+4. **Project Setup**: AI agents can create a new `package.json` file with the appropriate dependencies and conventions for a new project.
 
-> **Note:** All dependency categories are specifically curated for Next.js projects, providing essential and supplementary libraries to enhance Next.js applications with features like UI styling, state management, authentication, data validation, and specialized capabilities such as game development or data visualization.
+## Quick Start
 
-## Install & Run
+To get started with the Simple AI Coding Agent MCP Server, follow these steps:
 
-```bash
-pnpm i   # or npm i / yarn
-pnpm build
-pnpm start   # runs the built server over stdio
-# OR run in dev (TypeScript via tsx)
-pnpm dev
-```
+1. **Install Dependencies**:
+   ```bash
+   pnpm install
+   ```
 
-If you are wiring this MCP server into a client, point it to `node ./dist/server.js`
-(or `tsx src/server.ts` during development).
-## Command Line Options
+2. **Build the Server**:
+   ```bash
+   pnpm build
+   ```
+
+3. **Start the Server**:
+   ```bash
+   pnpm start
+   ```
+
+4. **Run in Development Mode**:
+   ```bash
+   pnpm dev
+   ```
+
+## Detailed Installation and Usage
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/simple-ai-coding-agent-mcp-server.git
+   ```
+
+2. Navigate to the project directory:
+   ```bash
+   cd simple-ai-coding-agent-mcp-server
+   ```
+
+3. Install dependencies:
+   ```bash
+   pnpm install
+   ```
+
+### Usage
+
+1. **Build the Server**:
+   ```bash
+   pnpm build
+   ```
+
+2. **Start the Server**:
+   ```bash
+   pnpm start
+   ```
+
+3. **Run in Development Mode**:
+   ```bash
+   pnpm dev
+   ```
+
+### Command Line Options
 
 You can control which tools are available by passing command line arguments when starting the server:
 
-- `--disable-read-deps` — Disables the `read_current_dependencies` tool
-- `--disable-apply-deps` — Disables the `apply_dependencies_to_package_json` tool
+- `--disable-read-deps`: Disables the `read_current_dependencies` tool.
+- `--disable-apply-deps`: Disables the `apply_dependencies_to_package_json` tool.
 
-### Examples
+#### Examples
 
 ```bash
 # Disable only the read dependencies tool
@@ -69,29 +108,22 @@ node ./dist/server.js --disable-read-deps --disable-apply-deps
 node ./dist/server.js
 ```
 
-> **Note:** By default, both tools are enabled. These flags allow you to selectively disable tools based on your security requirements or operational needs.
-
-
-## Tooling Contracts
+### Tooling Contracts
 
 This server exposes the following MCP tools:
 
-- **list_categories** → `{ categories: Array<{ key, description, dependencies, devDependencies }> }`  
-- **selection_prompt** → `{ text: string }` (also returned as a `text` content item)  
-- **list_conventions** → `{ conventions: Array<{ key, title, description, scope, guidelines }> }`  
-- **conventions_selection_prompt** → `{ text: string }` (returns the ready-to-use selection prompt)  
-- **conventions_prompt** (input: `{ keys?: string[], intro?: string, includeCatalog?: boolean, headingLevel?: number }`) → `{ text }`  
-- **resolve_conventions** (input: `{ keys: string[] }`) → `{ conventions: ConventionSet[] }`  
-- **resolve_dependencies** (input: `{ categories: string[] }`) → `{ dependencies, devDependencies, notes }`  
-- **read_current_dependencies** (input: `{ projectPath?: string }`) → `{ dependencies, devDependencies }`  
-- **apply_dependencies_to_package_json** (input: `{ categories?: string[], plan?: {dependencies,devDependencies}, projectPath?: string, createIfMissing?: boolean }`)
-  → `{ created, updated, before, after, added, changed }`
-- **run_lint_checks** (input: `{ projectPath?: string }`) → `{ errors: Array<{ command: string, errors: Array<{ file: string | null, message: string }> }> }`
+- **list_categories**: Returns the full catalog with per-category descriptions.
+- **selection_prompt**: Returns a ready-to-use prompt to let the LLM pick categories from the catalog based on a task.
+- **list_conventions**: Surfaces convention sets that encode project guardrails.
+- **conventions_selection_prompt**: Provides a ready-to-use prompt to choose the right convention sets for a task.
+- **conventions_prompt**: Formats the requested convention sets into markdown ready for `AGENTS.md` or general workflow prompts.
+- **resolve_conventions**: Returns the structured guideline data for chosen convention keys.
+- **resolve_dependencies**: Merges dependencies/devDependencies for selected categories and returns a single plan.
+- **read_current_dependencies**: Reads dependencies/devDependencies from `package.json` (if present).
+- **apply_dependencies_to_package_json**: Creates/updates `package.json` by merging the resolved plan.
+- **run_lint_checks**: Runs lint-staged commands on changed files and returns error summary.
 
-> Either pass `categories` to compute a plan server-side, or pass a `plan` you computed with `resolve_dependencies`.
-> If `package.json` is missing and `createIfMissing` is `true` (default), a minimal one is created.
-
-## LLM Flow (suggested)
+### LLM Flow (Suggested)
 
 1. Call `list_categories` to retrieve the catalog.
 2. Use the text from `selection_prompt` to decide which categories fit the user's task.
@@ -106,95 +138,34 @@ This server exposes the following MCP tools:
 3. Use `resolve_conventions` to fetch the structured guideline payload for the chosen keys (great for dashboards or auditing).
 4. Feed the same keys into `conventions_prompt` to get richly formatted guidance for `AGENTS.md` or other docs.
 
-## Notes
+## Development Progress
 
-- This server **does not install packages**; it only maintains `package.json`. After applying, run your package manager.
-- Version conflicts are resolved by taking the **highest semver** where possible.
-- The catalog content in `data/categories/*` is derived from your provided specification.
+The Simple AI Coding Agent MCP Server is actively maintained and updated. Here are some of the recent developments:
 
+- **Dependency Management**: AI agents can now list, select, and apply dependency categories to the project's `package.json` file.
+- **Convention Enforcement**: AI agents can list, select, and apply convention sets to the project's configuration.
+- **Code Quality**: AI agents can run lint checks to ensure code quality and consistency.
+- **Project Setup**: AI agents can create a new `package.json` file with the appropriate dependencies and conventions for a new project.
 
----
+## What This Repository Not Yet Solved
 
-## One-call apply via MCP
+While the Simple AI Coding Agent MCP Server provides a robust set of tools for managing Next.js projects, there are still some areas that need improvement:
 
-You can skip a second call by setting `apply: true` on `resolve_dependencies`:
+- **Automatic Dependency Installation**: The server currently does not install packages; it only maintains `package.json`. After applying, you need to run your package manager manually.
+- **Advanced Convention Management**: While the server provides basic convention management, more advanced features like automatic convention enforcement and validation are still in development.
+- **Integration with Other Tools**: The server is designed to work with Next.js projects, but integration with other tools and frameworks is still limited.
 
-```jsonc
-{
-  "name": "resolve_dependencies",
-  "arguments": {
-    "categories": ["core-web-framework", "ui-styling-components"],
-    "apply": true,
-    "projectPath": ".",
-    "createIfMissing": true
-  }
-}
-```
-Response contains `{ plan, applied: true, outcome }`.
+## Contributing
 
-## Programmatic (package) usage
+We welcome contributions from the community! If you'd like to contribute to the Simple AI Coding Agent MCP Server, please follow these steps:
 
-```ts
-import {
-  listCategories,
-  resolveDependenciesForCategoryKeys,
-  resolveAndApply,
-  buildCategorySelectionPrompt,
-  buildConventionSelectionPrompt,
-  buildConventionsPrompt,
-  resolveConventionKeys
-} from "@kira4i/mcp-kira";
+1. **Fork the Repository**: Create a fork of the repository on GitHub.
+2. **Create a Feature Branch**: Create a new branch for your feature or bug fix.
+3. **Make Your Changes**: Implement your changes and ensure they are well-tested.
+4. **Submit a Pull Request**: Submit a pull request with a clear description of your changes.
 
-// 1) let your agent decide categories using the prompt text
-const prompt = buildCategorySelectionPrompt("Use default conventions; add gamedev if building a game");
+For more detailed information on contributing, please see the [CONTRIBUTING.md](CONTRIBUTING.md) file.
 
-// Let an agent auto-select convention sets for the task at hand
-const conventionSelector = buildConventionSelectionPrompt("Prioritise Supabase usage and game readiness when mentioned.");
+## License
 
-// Resolve structured guideline data (same shape the resolve_conventions tool returns)
-const { sets: conventionDetails } = resolveConventionKeys([
-  "next-app-architecture",
-  "project-module-boundaries"
-]);
-
-// Build a conventions prompt for AGENTS.md scaffolding
-const conventions = buildConventionsPrompt([
-  "next-app-architecture",
-  "project-module-boundaries",
-  "ui-ux-foundations"
-]);
-
-// 2) resolve only
-const plan = resolveDependenciesForCategoryKeys(["core-web-framework", "ui-styling-components"]);
-
-// 3) resolve and apply in one go
-const { plan: finalPlan, outcome } = await resolveAndApply({
-  categories: ["core-web-framework", "ui-styling-components"],
-  projectPath: ".",
-  createIfMissing: true
-});
-
-console.log(outcome.added, outcome.changed);
-```
-
-## Publishing
-
-This package is published to npm as `@kira4i/mcp-kira`. Manual publishing process required.
-
-### Local Development
-
-```bash
-# Install dependencies
-pnpm install
-
-# Build for development
-pnpm build
-
-# Run the server in development mode
-pnpm dev
-
-# Validate data files
-pnpm validate-data
-```
-# Test commit to verify pre-commit hook fix
-# Test commit to verify pre-commit hook fix
+The Simple AI Coding Agent MCP Server is licensed under the Apache License 2.0. For more information, please see the [LICENSE](LICENSE) file.
